@@ -1,0 +1,15 @@
+import Image from "next/image"
+export default function BannerKM() {
+  return (
+    <>
+      <Image
+        src="https://nvs.tn-cdn.net/2026/06/Khuyen-mai-PC-07-2026-5.webp"
+        alt="Banner KM"
+        width={2000}
+        height={97}
+        loading="eager" // để hình ảnh được tải ngay lập tức khi trang được tải
+        className="mx-auto h-full w-360"
+      />
+    </>
+  )
+}

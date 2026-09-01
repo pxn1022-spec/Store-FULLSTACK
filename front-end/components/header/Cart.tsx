@@ -1,0 +1,26 @@
+import { ShoppingCart } from "lucide-react"
+
+function Cart() {
+  return (
+    <button className="group relative flex cursor-pointer items-center gap-3 px-3 py-2">
+      {/* Badge */}
+      <span className="absolute top-0 left-7 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs font-bold text-white">
+        0
+      </span>
+
+      {/* Icon */}
+      <ShoppingCart
+        size={36}
+        strokeWidth={1.8}
+        className="text-gray-500 transition-colors group-hover:text-red-500"
+      />
+
+      {/* Text */}
+      <span className="hidden text-sm font-medium text-gray-600 transition-colors md:inline">
+        Giỏ hàng
+      </span>
+    </button>
+  )
+}
+
+export default Cart
