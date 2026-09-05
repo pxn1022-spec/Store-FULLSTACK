@@ -8,7 +8,7 @@ export default function BannerKM() {
         width={2000}
         height={97}
         loading="eager" // để hình ảnh được tải ngay lập tức khi trang được tải
-        className="mx-auto h-full w-360"
+        className="mx-auto hidden w-360 sm:block"
       />
     </>
   )

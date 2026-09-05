@@ -1,3 +1,19 @@
+import BannerPlus from "@/components/Body/BannerPlus"
+import BannerSlider from "@/components/Body/BannerSlider"
+import BannerUnder from "@/components/Body/BannerUnder"
+import MegaMenu from "@/components/Body/MegaMenu"
+
 export default function Page() {
-  return
+  return (
+    <>
+      <div className="mx-auto mt-1 flex max-w-360 gap-1">
+        <MegaMenu />
+        <BannerSlider />
+      </div>
+      <div className="mx-auto mt-3 max-w-360">
+        <BannerUnder />
+        <BannerPlus />
+      </div>
+    </>
+  )
 }
