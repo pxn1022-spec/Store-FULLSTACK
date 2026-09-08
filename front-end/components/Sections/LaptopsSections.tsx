@@ -1,129 +1,117 @@
-import { useState, useEffect, useRef } from "react";
-import axios from "axios";
-import bgProducts from "../assets/media/bg-products.jpg";
-import ProductsCard from "../components/Body/ProductsCard.jsx";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useNavigate } from "react-router-dom";
-const API_URL = import.meta.env.VITE_API_URL;
+"use client"
+import { useState, useEffect, useRef } from "react"
+import { Button } from "../ui/button"
+import axios from "axios"
+import useSWR, { mutate } from "swr"
+import bgProducts from "../assets/media/bg-products.jpg"
+import ProductsCard from "@/components/Card/ProductsCard"
+import { ChevronLeft, ChevronRight } from "lucide-react"
+import { Laptops } from "@/types/laptop.type"
+import Image from "next/image"
+const API_URL = process.env.NEXT_PUBLIC_API_URL as string
+const fetcher = (url: string) => axios.get(url).then((res) => res.data)
+export default function LaptopsSections() {
+  const { data, error, isLoading } = useSWR<Laptops>(
+    API_URL ? `${API_URL}/laptops/1` : null,
+    fetcher
+  )
 
-export default function ProductsSections() {
-  const [products, setProducts] = useState([]);
-  const sliderRef = useRef(null);
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    const fetchProducts = async () => {
-      try {
-        const res = await axios.get(`${API_URL}/products?category_id=1`);
-        setProducts(res.data);
-      } catch (error) {
-        console.error("Lỗi lấy dữ liệu:", error);
-      }
-    };
-    fetchProducts();
-  }, []);
-
-  // Hàm cuộn trượt nguyên 1 hàng (trượt đúng kích thước hiển thị của khung)
-  const scroll = (direction) => {
+  // 3. Khai báo ref với kiểu HTMLDivElement cho container cuộn
+  const sliderRef = useRef<HTMLDivElement | null>(null)
+  const scroll = (direction: "left" | "right") => {
     if (sliderRef.current) {
-      // clientWidth chính là chiều rộng hiển thị của 1 hàng (đã bao gồm 5 item trên desktop hoặc 3 item trên mobile)
-      const containerWidth = sliderRef.current.clientWidth;
+      const containerWidth = sliderRef.current.clientWidth
 
       sliderRef.current.scrollBy({
         left: direction === "left" ? -containerWidth : containerWidth,
         behavior: "smooth",
-      });
+      })
     }
-  };
+  }
 
   return (
     <div className="w-full bg-gray-200 py-4">
       {/* Khung chứa giới hạn chiều rộng */}
-      <div className="max-w-360  mx-auto min-h-125">
-        <div className="  mb-4 transition-transform duration-500 ease-out hover:scale-105 ">
-          <img
+      <div className="mx-auto min-h-125 max-w-360">
+        <div className="mb-4 transition-transform duration-500 ease-out hover:scale-105">
+          <Image
             src="https://res.cloudinary.com/lkzhlhbo/image/upload/v1786682445/unnamed_aq5cgm.webp"
-            alt="Product"
-            className="w-full h-20 sm:h-40 object-fill rounded-lg"
+            alt="Product Banner"
+            loading="eager"
+            width={1232}
+            height={140}
+
+            className="h-20 w-full rounded-lg object-fill sm:h-40"
           />
         </div>
+
         {/* Khung chứa ảnh nền */}
         <div
-          className="relative w-full h-auto bg-cover bg-center bg-no-repeat rounded-2xl overflow-hidden   p-1 sm:px-4 sm:py-2  group
-          "
+          className="group relative h-auto w-full overflow-hidden rounded-2xl bg-cover bg-center bg-no-repeat p-1 sm:px-4 sm:py-2"
           style={{
             backgroundImage: `url(${bgProducts})`,
           }}
         >
           {/* Nút trái */}
-          <button
+          <Button
             onClick={() => scroll("left")}
-            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-6 opacity-0 rounded-full bg-white p-2 shadow transition-all duration-500 ease-in-out group-hover:translate-x-4 group-hover:opacity-100 hover:bg-red-400 cursor-pointer z-20"
+            type="button"
+            variant={"buttonCircle"}
+            className="absolute top-1/2 left-0 z-20 h-12 w-12 -translate-x-6 -translate-y-1/2 cursor-pointer rounded-full opacity-0 shadow transition-all duration-500 ease-in-out group-hover:translate-x-4 group-hover:opacity-100"
           >
-            <ChevronLeft size={30} />
-          </button>
+            <ChevronLeft size={20} color="white" />
+          </Button>
 
           {/* Nút phải */}
-          <button
+          <Button
             onClick={() => scroll("right")}
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-6 opacity-0 rounded-full bg-white p-2 shadow transition-all duration-500 ease-in-out group-hover:-translate-x-4 group-hover:opacity-100 hover:bg-red-400 cursor-pointer z-20"
+            type="button"
+            variant={"buttonCircle"}
+            className="absolute top-1/2 right-0 z-20 h-12 w-12 translate-x-6 -translate-y-1/2 cursor-pointer rounded-full opacity-0 shadow transition-all duration-500 ease-in-out group-hover:-translate-x-4 group-hover:opacity-100"
           >
-            <ChevronRight size={30} />
-          </button>
+            <ChevronRight color="white" />
+          </Button>
+
           {/* Tiêu đề */}
           <div className="w-full">
-            {/* Tiêu đề + Xem tất cả */}
-            <div className="flex w-full items-center justify-between ">
-              <a
-                onClick={() => navigate("/products/1")}
-                className="text-2xl sm:text-4xl font-extrabold text-[#FFC01D]  hover:text-[#84D4C7] cursor-pointer p-2"
-              >
+            <div className="flex w-full items-center justify-between">
+              <span className="cursor-pointer p-2 text-2xl font-extrabold text-[#FFC01D] hover:text-[#84D4C7] sm:text-4xl">
                 LAPTOP
-              </a>
+              </span>
 
-              <a
-                onClick={() => navigate("/products/1")}
-                className="flex items-center gap-1 whitespace-nowrap text-white hover:text-black cursor-pointer"
-              >
+              <span className="flex cursor-pointer items-center gap-1 whitespace-nowrap text-primary hover:text-black">
                 Xem tất cả
                 <ChevronRight size={20} />
-              </a>
+              </span>
             </div>
 
             {/* Đường gạch */}
             <div className="mt-1 h-px w-full bg-white"></div>
           </div>
 
-          {/* Danh sách sản phẩm dạng Grid responsive (Mobile 3 cột, Desktop 5 cột) hỗ trợ cuộn ngang */}
+          {/* Danh sách sản phẩm dạng Grid hỗ trợ cuộn ngang */}
           <div
             ref={sliderRef}
-            className="
-              grid grid-flow-col auto-cols-[calc((100%-2*1rem)/2)] lg:auto-cols-[calc((100%-4*1rem)/5)] 
-              gap-4 overflow-x-auto scroll-smooth py-2 px-1 mt-2
-            "
+            className="mt-2 grid auto-cols-[calc((100%-2*1rem)/2)] grid-flow-col gap-4 overflow-x-auto scroll-smooth px-1 py-2 lg:auto-cols-[calc((100%-4*1rem)/5)]"
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
-            {products.map((item) => (
+            {data?.products?.map((item) => (
               <div key={item.id} className="w-full">
                 <ProductsCard
                   id={item.id}
-                  image={item.image_url}
-                  brand={item.brand}
-                  name={item.product_name}
+                  product_images={item.product_images}
+
+                  product_name={item.product_name}
                   price={
                     item.discount_percent > 0
                       ? Math.ceil(
                           (item.price * (1 - item.discount_percent / 100)) /
-                            1000,
+                            1000
                         ) * 1000
                       : item.price
                   }
                   old_price={item.discount_percent > 0 ? item.price : null}
-                  // discount={
-                  //   item.discount_percent > 0 ? item.discount_percent : null
-                  // }
-                  // old_price={item.old_price}
-                  discount={item.discount_percent}
+                  discount_percent={item.discount_percent}
                 />
               </div>
             ))}
@@ -131,5 +119,5 @@ export default function ProductsSections() {
         </div>
       </div>
     </div>
-  );
+  )
 }
