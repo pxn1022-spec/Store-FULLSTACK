@@ -10,6 +10,7 @@ export default function BannerUnder() {
         alt="màn hình"
         width={1200}
         height={400}
+        loading="eager"
       />
       <Image
         className="h-auto w-full rounded object-cover"
@@ -17,6 +18,7 @@ export default function BannerUnder() {
         alt="ghế gaming"
         width={1200}
         height={400}
+        loading="eager"
       />
       <Image
         className="h-auto w-full rounded object-cover"
@@ -24,6 +26,7 @@ export default function BannerUnder() {
         alt="gaming gear"
         width={1200}
         height={400}
+        loading="eager"
       />
       <Image
         className="h-auto w-full rounded object-cover"
@@ -31,6 +34,7 @@ export default function BannerUnder() {
         alt="game console"
         width={1200}
         height={400}
+        loading="eager"
       />
     </div>
   )

@@ -1,18 +1,19 @@
 "use client"
-import { useState, useEffect, useRef } from "react"
+import { useRef } from "react"
 import { Button } from "../ui/button"
 import axios from "axios"
 import useSWR, { mutate } from "swr"
 import bgProducts from "../assets/media/bg-products.jpg"
 import ProductsCard from "@/components/Card/ProductsCard"
 import { ChevronLeft, ChevronRight } from "lucide-react"
-import { Laptops } from "@/types/laptop.type"
+import { Categories } from "@/types/categories.type"
 import Image from "next/image"
+import { SkeletonCard } from "../Loading/SkeletonCard"
 const API_URL = process.env.NEXT_PUBLIC_API_URL as string
 const fetcher = (url: string) => axios.get(url).then((res) => res.data)
 export default function LaptopsSections() {
-  const { data, error, isLoading } = useSWR<Laptops>(
-    API_URL ? `${API_URL}/laptops/1` : null,
+  const { data, error, isLoading } = useSWR<Categories>(
+    API_URL ? `${API_URL}/categories/1` : null,
     fetcher
   )
 
@@ -95,26 +96,30 @@ export default function LaptopsSections() {
             className="mt-2 grid auto-cols-[calc((100%-2*1rem)/2)] grid-flow-col gap-4 overflow-x-auto scroll-smooth px-1 py-2 lg:auto-cols-[calc((100%-4*1rem)/5)]"
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
-            {data?.products?.map((item) => (
-              <div key={item.id} className="w-full">
-                <ProductsCard
-                  id={item.id}
-                  product_images={item.product_images}
+            {isLoading ? (
+              <SkeletonCard />
+            ) : (
+              data?.products.map((item) => (
+                <div key={item.id} className="w-full">
+                  <ProductsCard
+                    id={item.id}
+                    image_url={item.product_images?.[0].image_url}
+                    product_name={item.product_name}
 
-                  product_name={item.product_name}
-                  price={
-                    item.discount_percent > 0
-                      ? Math.ceil(
-                          (item.price * (1 - item.discount_percent / 100)) /
-                            1000
-                        ) * 1000
-                      : item.price
-                  }
-                  old_price={item.discount_percent > 0 ? item.price : null}
-                  discount_percent={item.discount_percent}
-                />
-              </div>
-            ))}
+                    price={
+                      item.discount_percent > 0
+                        ? Math.ceil(
+                            (item.price * (1 - item.discount_percent / 100)) /
+                              1000
+                          ) * 1000
+                        : item.price
+                    }
+                    old_price={item.discount_percent > 0 ? item.price : null}
+                    discount_percent={item.discount_percent}
+                  />
+                </div>
+              ))
+            )}
           </div>
         </div>
       </div>

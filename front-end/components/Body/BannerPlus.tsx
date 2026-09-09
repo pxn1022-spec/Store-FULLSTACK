@@ -84,6 +84,7 @@ export default function BannerPlus() {
                 width={1200}
                 height={400}
                 src={image}
+                loading="eager"
                 alt=""
                 className={`h-auto w-full transition-opacity duration-700 ${
                   index === 0 ? "relative" : "absolute inset-0"
@@ -133,6 +134,7 @@ export default function BannerPlus() {
                 width={1200}
                 height={400}
                 src={image}
+                loading="eager"
                 alt=""
                 className={`h-auto w-full transition-opacity duration-700 ${
                   index === 0 ? "relative" : "absolute inset-0"

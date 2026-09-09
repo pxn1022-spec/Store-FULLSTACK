@@ -3,6 +3,7 @@ import BannerSlider from "@/components/Body/BannerSlider"
 import BannerUnder from "@/components/Body/BannerUnder"
 import MegaMenu from "@/components/Body/MegaMenu"
 import LaptopsSections from "@/components/Sections/LaptopsSections"
+import LinhkienSections from "@/components/Sections/LinhkienSections"
 
 export default function Page() {
   return (
@@ -17,6 +18,7 @@ export default function Page() {
       </div>
       <div>
         <LaptopsSections />
+        <LinhkienSections />
       </div>
     </>
   )

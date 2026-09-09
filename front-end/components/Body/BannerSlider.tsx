@@ -35,6 +35,7 @@ export default function BannerSlider() {
             <Image
               key={index}
               src={image}
+              loading="eager"
               width={1200}
               height={950}
               alt=""
@@ -82,6 +83,7 @@ export default function BannerSlider() {
           width={600}
           height={305}
           className="object-cover"
+          loading="eager"
         />
         <Image
           src="https://res.cloudinary.com/lkzhlhbo/image/upload/v1785552524/Homepage-07-2026-6_xh5m2b.png"
@@ -89,6 +91,7 @@ export default function BannerSlider() {
           width={600}
           height={305}
           className="object-cover"
+          loading="eager"
         />
         <Image
           src="https://res.cloudinary.com/lkzhlhbo/image/upload/v1785552524/Homepage-07-2026-2_xg8uof.png"
@@ -96,6 +99,7 @@ export default function BannerSlider() {
           width={600}
           height={305}
           className="object-cover"
+          loading="eager"
         />
       </div>
     </>

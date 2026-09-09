@@ -1,10 +1,11 @@
 import { Controller, Get, Param } from '@nestjs/common';
 import { LaptopsService } from './laptops.service';
 
-@Controller('laptops')
+@Controller('categories')
 export class LaptopsController {
   constructor(private readonly laptopsService: LaptopsService) {}
-  @Get('/:id')
+
+  @Get(':id')
   findOne(@Param('id') id: string) {
     return this.laptopsService.findOne(+id);
   }
