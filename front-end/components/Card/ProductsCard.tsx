@@ -35,9 +35,8 @@ export default function ProductsCard({
           <Image
             src={image_url}
             alt={product_name}
-            width={200}
-            height={200}
-            className="h-60 w-60 bg-white object-contain object-center"
+            fill
+            className="aspect-square bg-white object-contain object-center"
           />
         </Link>
       </div>

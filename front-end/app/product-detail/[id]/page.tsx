@@ -5,6 +5,11 @@ import axios from "axios"
 import { ProductDetail } from "@/types/product-detail.type"
 import Image from "next/image"
 import { LoadingCard } from "@/components/Loading/LoadingCard"
+import Link from "next/link"
+import { TooltipBack } from "@/components/Loading/TooltipBack"
+import { Button } from "@/components/ui/button"
+import { PlusIcon, MinusIcon } from "lucide-react"
+import { ButtonGroup } from "@/components/ui/button-group"
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL as string
 const fetcher = (url: string) => axios.get(url).then((res) => res.data)
@@ -19,6 +24,7 @@ export default function ProductDetailPage({
     fetcher
   )
   const [quantity, setQuantity] = useState(1)
+
   // Tính giá khuyến mãi
   const finalPrice = (item: ProductDetail) => {
     const price = item.price || 0
@@ -27,15 +33,18 @@ export default function ProductDetailPage({
   }
   const lastPrice: number = data ? finalPrice(data) : 0
   return (
-    <div className="min-h-screen w-full bg-[#f1f4f5] px-5 py-10">
-      <div className="mx-auto max-w-6xl space-y-8">
+    <div className="min-h-screen w-full bg-[#f1f4f5] px-5 py-5">
+      <div className="mx-auto max-w-360 space-y-4">
         {/* Nút quay lại */}
-        <button className="flex cursor-pointer items-center gap-2 font-semibold text-gray-600 transition hover:text-[#FF5252]">
-          ← Quay lại
-        </button>
+        <Link
+          href="/"
+          className="inline cursor-pointer font-semibold text-gray-600 transition hover:text-[#FF5252]"
+        >
+          <TooltipBack />
+        </Link>
 
         {/* Khối chính: Ảnh + Thông tin cơ bản */}
-        <div className="grid grid-cols-1 gap-8 rounded-2xl bg-white p-6 shadow-sm md:grid-cols-2 md:p-8">
+        <div className="mt-3 grid grid-cols-1 gap-8 rounded-2xl bg-white p-6 shadow-sm md:grid-cols-2 md:p-8">
           {/* Cột 1: Hình ảnh */}
           <div className="group relative flex items-center justify-center overflow-hidden rounded-xl border border-gray-100 bg-white p-4">
             {/* Hình ảnh sản phẩm */}
@@ -45,7 +54,7 @@ export default function ProductDetailPage({
               <Image
                 width={600}
                 height={600}
-                loading="eager"
+                priority
                 src={data?.product_images?.[0]?.image_url}
                 alt={data?.product_name || "Ảnh sản phẩm"}
                 className="max-h-100 w-full rounded-lg object-contain transition duration-300 group-hover:scale-105"
@@ -113,41 +122,45 @@ export default function ProductDetailPage({
 
               {/* Chọn số lượng */}
               <div className="mt-6 flex items-center gap-4">
-                <span className="text-sm font-semibold text-gray-700">
+                <span className="text-xl font-semibold text-gray-700">
                   Số lượng:
                 </span>
-                <div className="flex items-center overflow-hidden rounded-lg border border-gray-300 bg-white">
-                  <button
+
+                <ButtonGroup>
+                  <Button
+                    variant="secondary"
+                    size="lg"
                     onClick={() => setQuantity((prev) => Math.max(1, prev - 1))}
-                    className="bg-gray-100 px-3 py-1 font-bold text-gray-600 transition hover:bg-gray-200"
                   >
-                    -
-                  </button>
-                  <span className="px-4 font-semibold text-gray-800">
+                    <MinusIcon />
+                  </Button>
+                  <Button variant={"secondary"} size="lg">
                     {quantity}
-                  </span>
-                  <button
+                  </Button>
+
+                  <Button
+                    variant="secondary"
+                    size="lg"
                     onClick={() =>
                       setQuantity((prev) =>
                         Math.min(data?.quantity || 99, prev + 1)
                       )
                     }
-                    className="bg-gray-100 px-3 py-1 font-bold text-gray-600 transition hover:bg-gray-200"
                   >
-                    +
-                  </button>
-                </div>
+                    <PlusIcon />
+                  </Button>
+                </ButtonGroup>
               </div>
             </div>
 
             {/* Các nút hành động */}
             <div className="mt-8 flex gap-4">
-              <button className="flex-1 cursor-pointer rounded-xl bg-[#FF5252] py-3 font-bold text-white shadow-md transition hover:bg-red-600 hover:shadow-lg">
+              <Button className="h-15 flex-1" variant={"custom"}>
                 Thêm vào giỏ hàng
-              </button>
-              <button className="flex-1 cursor-pointer rounded-xl bg-slate-800 py-3 font-bold text-white shadow-md transition hover:bg-slate-900 hover:shadow-lg">
+              </Button>
+              <Button className="h-15 flex-1" variant={"custom"}>
                 Mua ngay
-              </button>
+              </Button>
             </div>
           </div>
         </div>
