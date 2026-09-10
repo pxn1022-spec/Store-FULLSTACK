@@ -2,14 +2,14 @@ import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { ConfigModule } from '@nestjs/config';
-import { LaptopsModule } from './module/laptops/laptops.module';
+import { ProductsModule } from './module/products/products.module';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
     }),
-    LaptopsModule,
+    ProductsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

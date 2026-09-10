@@ -1,6 +1,7 @@
 // import { useNavigate } from "react-router-dom";
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
+import Link from "next/link"
 export interface ProductsDrop {
   id: number
   product_name: string
@@ -11,7 +12,7 @@ export interface ProductsDrop {
 }
 export default function ProductsCard({
   product_name,
-
+  id,
   image_url,
   price,
   discount_percent,
@@ -30,13 +31,15 @@ export default function ProductsCard({
         )}
 
         {/* Ảnh sản phẩm */}
-        <Image
-          src={image_url}
-          alt={product_name}
-          width={200}
-          height={200}
-          className="h-60 w-60 bg-white object-contain object-center"
-        />
+        <Link href={`/product-detail/${id}`}>
+          <Image
+            src={image_url}
+            alt={product_name}
+            width={200}
+            height={200}
+            className="h-60 w-60 bg-white object-contain object-center"
+          />
+        </Link>
       </div>
 
       {/* Nội dung thông tin sản phẩm */}

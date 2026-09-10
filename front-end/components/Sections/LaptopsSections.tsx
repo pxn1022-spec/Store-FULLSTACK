@@ -9,6 +9,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
 import { Categories } from "@/types/categories.type"
 import Image from "next/image"
 import { SkeletonCard } from "../Loading/SkeletonCard"
+import Link from "next/link"
 const API_URL = process.env.NEXT_PUBLIC_API_URL as string
 const fetcher = (url: string) => axios.get(url).then((res) => res.data)
 export default function LaptopsSections() {
@@ -80,10 +81,13 @@ export default function LaptopsSections() {
                 LAPTOP
               </span>
 
-              <span className="flex cursor-pointer items-center gap-1 whitespace-nowrap text-primary hover:text-black">
+              <Link
+                href={`/products/${data?.id}`}
+                className="flex cursor-pointer items-center gap-1 whitespace-nowrap text-primary hover:text-black"
+              >
                 Xem tất cả
                 <ChevronRight size={20} />
-              </span>
+              </Link>
             </div>
 
             {/* Đường gạch */}
