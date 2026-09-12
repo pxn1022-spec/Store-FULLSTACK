@@ -31,18 +31,22 @@ export default function ProductsCard({
         )}
 
         {/* Ảnh sản phẩm */}
-        <Link href={`/product-detail/${id}`}>
+        <Link
+          href={`/product-detail/${id}`}
+          className="relative block h-full w-full"
+        >
           <Image
             src={image_url}
             alt={product_name}
             fill
-            className="aspect-square bg-white object-contain object-center"
+            className="object-contain object-center"
+            sizes="240px"
           />
         </Link>
       </div>
 
       {/* Nội dung thông tin sản phẩm */}
-      <div className="flex min-h-35 flex-col justify-between px-1 text-center">
+      <div className="flex min-h-20 flex-col justify-between gap-2 px-1 text-center">
         {/* Tên sản phẩm */}
         <h3 className="line-clamp-2 min-h-12 cursor-pointer text-base leading-snug font-bold text-gray-900">
           {product_name}

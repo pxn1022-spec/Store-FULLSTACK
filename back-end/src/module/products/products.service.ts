@@ -85,4 +85,21 @@ export class ProductsService {
 
     return product;
   }
+  // lấy serries cpu
+  findBySeries(id: number, name: string) {
+    return this.prismaService.products.findMany({
+      where: { categories: { id }, cpu_series: { some: { name } } },
+      select: {
+        id: true,
+        product_name: true,
+        price: true,
+        discount_percent: true,
+        product_images: {
+          select: {
+            image_url: true,
+          },
+        },
+      },
+    });
+  }
 }

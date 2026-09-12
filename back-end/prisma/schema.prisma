@@ -8,10 +8,11 @@ datasource db {
 }
 
 model brands {
-  id         Int        @id @default(autoincrement())
-  brand_name String     @unique(map: "brand_name") @db.VarChar(100)
-  logo       String?    @db.VarChar(255)
-  created_at DateTime?  @default(now()) @db.Timestamp(0)
+  id         Int          @id @default(autoincrement())
+  brand_name String       @unique(map: "brand_name") @db.VarChar(100)
+  logo       String?      @db.VarChar(255)
+  created_at DateTime?    @default(now()) @db.Timestamp(0)
+  cpu_series cpu_series[]
   products   products[]
 }
 
@@ -135,6 +136,7 @@ model products {
   created_at             DateTime?                @default(now()) @db.Timestamp(0)
   updated_at             DateTime?                @default(now()) @db.Timestamp(0)
   cart_items             cart_items[]
+  cpu_series             cpu_series[]
   order_items            order_items[]
   product_images         product_images[]
   product_specifications product_specifications[]
@@ -173,6 +175,19 @@ model users {
   roles      roles         @relation(fields: [role_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "users_ibfk_1")
 
   @@index([role_id], map: "role_id")
+}
+
+model cpu_series {
+  id         Int       @id @default(autoincrement())
+  product_id Int
+  brand_id   Int
+  name       String    @db.VarChar(100)
+  created_at DateTime? @default(now()) @db.Timestamp(0)
+  brands     brands    @relation(fields: [brand_id], references: [id], map: "fk_cpuseries_brand")
+  products   products  @relation(fields: [product_id], references: [id], onDelete: Cascade, map: "fk_cpuseries_product")
+
+  @@index([brand_id], map: "fk_cpuseries_brand")
+  @@index([product_id], map: "fk_cpuseries_product")
 }
 
 enum users_gender {

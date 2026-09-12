@@ -13,4 +13,9 @@ export class ProductsController {
   findOneProduct(@Param('id') id: string) {
     return this.productsService.findOneProduct(+id);
   }
+  @Get('categories/:id/:name')
+  findBySeries(@Param() params: { id: string; name: string }) {
+    const { id, name } = params;
+    return this.productsService.findBySeries(+id, name);
+  }
 }

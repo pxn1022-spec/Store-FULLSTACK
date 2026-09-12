@@ -7,7 +7,7 @@ import {
   Tag,
   ChevronDown,
 } from "lucide-react"
-import MegaMenu from "../Body/MegaMenu"
+import MegaMenu from "@/components/SideBar/MegaMenu"
 
 // import MegaMenu from "./MegaMenu.js"
 export default function Navbar({

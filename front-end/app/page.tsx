@@ -1,7 +1,7 @@
 import BannerPlus from "@/components/Body/BannerPlus"
 import BannerSlider from "@/components/Body/BannerSlider"
 import BannerUnder from "@/components/Body/BannerUnder"
-import MegaMenu from "@/components/Body/MegaMenu"
+import MegaMenu from "@/components/SideBar/MegaMenu"
 import LaptopsSections from "@/components/Sections/LaptopsSections"
 import LinhkienSections from "@/components/Sections/LinhkienSections"
 

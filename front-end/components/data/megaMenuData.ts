@@ -32,10 +32,12 @@ export interface SubmenuItem {
 
 export interface MenuItem {
   name: string
+  series?: string
   submenu?: SubmenuItem[]
 }
 
 export interface MenuChild {
+  id?: number
   icon: string
   title: string
   items: MenuItem[]
@@ -58,13 +60,14 @@ const megaMenuData: MegaCategory[] = [
         icon: cpu,
         title: "PC GAMING",
         items: [
-          { name: "Intel Core i3" },
-          { name: "Intel Core i5" },
-          { name: "Intel Core i7" },
-          { name: "AMD Ryzen 3" },
-          { name: "AMD Ryzen 5" },
-          { name: "AMD Ryzen 7" },
-          { name: "AMD Ryzen 9" },
+          { name: "Intel Core i3", series: "Core-i3" },
+          { name: "Intel Core i5", series: "Core-i5" },
+          { name: "Intel Core i7", series: "Core-i7" },
+          { name: "Intel Core i9", series: "Core-i9" },
+          { name: "Intel CoreUltra 7", series: "CoreUltra-7" },
+          { name: "AMD Ryzen 5", series: "Ryzen-5" },
+          { name: "AMD Ryzen 7", series: "Ryzen-7" },
+          { name: "AMD Ryzen 9", series: "Ryzen-9" },
         ],
       },
       {
@@ -164,16 +167,18 @@ const megaMenuData: MegaCategory[] = [
     icon: cpu,
     children: [
       {
+        id: 2,
         icon: cpu,
         title: "CPU - Bộ xử lý",
         items: [
-          { name: "Intel Core i3" },
-          { name: "Intel Core i5" },
-          { name: "Intel Core i7" },
-          { name: "AMD Ryzen 3" },
-          { name: "AMD Ryzen 5" },
-          { name: "AMD Ryzen 7" },
-          { name: "AMD Ryzen 9" },
+          { name: "Intel Core i3", series: "Core-i3" },
+          { name: "Intel Core i5", series: "Core-i5" },
+          { name: "Intel Core i7", series: "Core-i7" },
+          { name: "Intel Core i9", series: "Core-i9" },
+          { name: "Intel CoreUltra 7", series: "CoreUltra-7" },
+          { name: "AMD Ryzen 5", series: "Ryzen-5" },
+          { name: "AMD Ryzen 7", series: "Ryzen-7" },
+          { name: "AMD Ryzen 9", series: "Ryzen-9" },
         ],
       },
       {

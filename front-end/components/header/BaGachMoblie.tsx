@@ -1,7 +1,7 @@
 "use client"
 import { useState, useEffect } from "react"
 import { SquareMenu, X, CircleUserRound } from "lucide-react"
-import MegaMenuMobile from "@/components/Body/MegaMenuMobile"
+import MegaMenuMobile from "@/components/SideBar/MegaMenuMobile"
 
 export default function BaGachMoBile() {
   const [open, setOpen] = useState(false)

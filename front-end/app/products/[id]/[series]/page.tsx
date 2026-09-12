@@ -13,15 +13,19 @@ const fetcher = (url: string) => axios.get(url).then((res) => res.data)
 export default function ProductPage({
   params,
 }: {
-  params: Promise<{ id: string }>
+  params: Promise<{ id: string; series: string }>
 }) {
-  const { id } = use(params)
+  const { id, series } = use(params)
 
-  const { data, error, isLoading } = useSWR<Categories>(
-    API_URL ? `${API_URL}/categories/${id}` : null,
-    fetcher
-  )
+  const endpoint = series
+    ? `${API_URL}/categories/${id}/${series}`
+    : `${API_URL}/categories/${id}`
 
+  const { data, error, isLoading } = useSWR<Categories>(endpoint, fetcher)
+  console.log("id:", id)
+  console.log("series:", series)
+  console.log("endpoint:", endpoint)
+  console.log("data:", data)
   const [sort, setSort] = useState("default")
   const [currentPage, setCurrentPage] = useState(1)
   const itemsPerPage = 12

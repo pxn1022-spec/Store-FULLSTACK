@@ -4,6 +4,7 @@ import { useState } from "react"
 import megaMenuData, { MegaCategory, MenuItem } from "../data/megaMenuData"
 import { ChevronRight, Play } from "lucide-react"
 import Image from "next/image"
+import Link from "next/link"
 
 export default function MegaMenu() {
   const [activeCategory, setActiveCategory] = useState<MegaCategory | null>(
@@ -60,9 +61,12 @@ export default function MegaMenu() {
                     height={20}
                     className="h-5 w-5 dark:brightness-0 dark:invert"
                   />
-                  <h3 className="font-semibold text-orange-500">
+                  <Link
+                    href={`/products/${child.id}`}
+                    className="font-semibold text-orange-500"
+                  >
                     {child.title}
-                  </h3>
+                  </Link>
                 </div>
 
                 <ul className="space-y-2">
@@ -79,7 +83,9 @@ export default function MegaMenu() {
                           size={7}
                           className="shrink-0 fill-red-600 text-red-600"
                         />
-                        <span>{item.name}</span>
+                        <Link href={`/products/${child.id}/${item.series}`}>
+                          {item.name}
+                        </Link>
                       </div>
 
                       {item.submenu && (
