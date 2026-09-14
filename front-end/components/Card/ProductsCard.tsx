@@ -53,10 +53,10 @@ export default function ProductsCard({
         </h3>
 
         {/* Giá sản phẩm */}
-        <div className="flex min-h-[28px] flex-wrap items-center justify-center gap-2">
+        <div className="min-h-[28px] items-center justify-center gap-2">
           {/* Giá gốc - luôn chiếm chỗ, nhưng ẩn nếu không có discount */}
           <span
-            className={`text-sm line-through decoration-1 ${
+            className={`text-sm line-through decoration-1 sm:text-lg ${
               discount_percent > 0 ? "text-gray-400" : "invisible"
             }`}
           >
@@ -64,7 +64,7 @@ export default function ProductsCard({
           </span>
 
           {/* Giá bán */}
-          <div className="text-lg font-bold text-primary">
+          <div className="text-lg font-bold text-primary sm:text-2xl">
             {Number(price).toLocaleString("vi-VN")}đ
           </div>
         </div>

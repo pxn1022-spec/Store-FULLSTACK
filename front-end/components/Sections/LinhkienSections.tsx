@@ -5,18 +5,18 @@ import ProductsCard from "@/components/Card/ProductsCard"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import Image from "next/image"
 import useSWR from "swr"
-import { Categories } from "@/types/categories.type"
+// import { Categories } from "@/types/categories.type"
 import { SkeletonCard } from "../Loading/SkeletonCard"
 import GpuSections from "./GpusSections"
+import { Mega } from "@/types/categories.type"
 const API_URL = process.env.NEXT_PUBLIC_API_URL as string
 const fetcher = (url: string) => axios.get(url).then((res) => res.data)
 export default function LinhkienSections() {
-  const { data, error, isLoading } = useSWR<Categories>(
+  const { data, error, isLoading } = useSWR<Mega[]>(
     API_URL ? `${API_URL}/categories/2` : null,
     fetcher
   )
 
-  const cpus = data
   // ======================
   const sliderRef = useRef<HTMLDivElement | null>(null)
   const scroll = (direction: "left" | "right") => {
@@ -88,14 +88,14 @@ export default function LinhkienSections() {
             {isLoading ? (
               <SkeletonCard />
             ) : (
-              cpus?.products.map((item) => (
+              data?.map((item) => (
                 <div key={item.id} className="w-full">
                   <ProductsCard
                     id={item.id}
                     image_url={item.product_images?.[0].image_url}
 
                     product_name={item.product_name}
-                    brand_name={item.brands.brand_name}
+                    // brand_name={item.brands.brand_name}
                     price={
                       item.discount_percent > 0
                         ? Math.ceil(

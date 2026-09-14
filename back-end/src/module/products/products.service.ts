@@ -6,32 +6,58 @@ export class ProductsService {
   constructor(private readonly prismaService: PrismaService) {}
 
   findOne(id: number) {
-    return this.prismaService.categories.findUnique({
+    return this.prismaService.products.findMany({
       where: {
-        id,
+        category_id: Number(id),
       },
+      // select: {
+      //   id: true,
+      //   category_name: true,
+      //   products: {
+      //     take: 12,
+      //     select: {
+      //       id: true,
+      //       product_name: true,
+      //       price: true,
+      //       discount_percent: true,
+      //       // Lấy danh sách hình ảnh
+      //       product_images: {
+      //         select: {
+      //           image_url: true,
+      //         },
+      //       },
+      //     },
+      //   },
+      // },
+      // select: {
+      //   id: true,
+      //   produc,
+      // },
       select: {
         id: true,
-        category_name: true,
-        products: {
-          take: 12,
+        product_name: true,
+        price: true,
+        discount_percent: true,
+        product_images: {
           select: {
-            id: true,
-            product_name: true,
-            price: true,
-            discount_percent: true,
-            // Lấy thông tin thương hiệu qua relation
-            brands: {
-              select: {
-                brand_name: true,
-              },
-            },
-            // Lấy danh sách hình ảnh
-            product_images: {
-              select: {
-                image_url: true,
-              },
-            },
+            image_url: true,
+          },
+        },
+      },
+    });
+  }
+  // lấy serries cpu
+  findBySeries(id: number, name: string) {
+    return this.prismaService.products.findMany({
+      where: { categories: { id }, cpu_series: { some: { name } } },
+      select: {
+        id: true,
+        product_name: true,
+        price: true,
+        discount_percent: true,
+        product_images: {
+          select: {
+            image_url: true,
           },
         },
       },
@@ -84,22 +110,5 @@ export class ProductsService {
     }
 
     return product;
-  }
-  // lấy serries cpu
-  findBySeries(id: number, name: string) {
-    return this.prismaService.products.findMany({
-      where: { categories: { id }, cpu_series: { some: { name } } },
-      select: {
-        id: true,
-        product_name: true,
-        price: true,
-        discount_percent: true,
-        product_images: {
-          select: {
-            image_url: true,
-          },
-        },
-      },
-    });
   }
 }

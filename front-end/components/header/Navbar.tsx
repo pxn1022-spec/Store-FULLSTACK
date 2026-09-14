@@ -8,15 +8,12 @@ import {
   ChevronDown,
 } from "lucide-react"
 import MegaMenu from "@/components/SideBar/MegaMenu"
-
+import { usePathname } from "next/navigation"
+import { useEffect, useState } from "react"
 // import MegaMenu from "./MegaMenu.js"
-export default function Navbar({
-  open,
-  setOpen,
-}: {
-  open: boolean
-  setOpen: (open: boolean) => void
-}) {
+export default function Navbar() {
+  const [open, setOpen] = useState(false)
+
   return (
     <div className="flex items-center justify-center shadow-lg">
       <nav className="relative hidden w-360 items-center justify-between px-6 py-2 text-sm font-bold text-gray-600 shadow-lg sm:flex">
@@ -31,7 +28,7 @@ export default function Navbar({
         </button>
         {open && (
           <div className="absolute top-full left-0 z-50 mt-1 font-normal">
-            <MegaMenu />
+            <MegaMenu onClose={() => setOpen(false)} />
           </div>
         )}
 

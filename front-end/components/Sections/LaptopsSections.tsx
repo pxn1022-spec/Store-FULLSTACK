@@ -6,14 +6,15 @@ import useSWR, { mutate } from "swr"
 import bgProducts from "../assets/media/bg-products.jpg"
 import ProductsCard from "@/components/Card/ProductsCard"
 import { ChevronLeft, ChevronRight } from "lucide-react"
-import { Categories } from "@/types/categories.type"
+// import { Categories } from "@/types/categories.type"
 import Image from "next/image"
 import { SkeletonCard } from "../Loading/SkeletonCard"
 import Link from "next/link"
+import { Mega } from "@/types/categories.type"
 const API_URL = process.env.NEXT_PUBLIC_API_URL as string
 const fetcher = (url: string) => axios.get(url).then((res) => res.data)
 export default function LaptopsSections() {
-  const { data, error, isLoading } = useSWR<Categories>(
+  const { data, error, isLoading } = useSWR<Mega[]>(
     API_URL ? `${API_URL}/categories/1` : null,
     fetcher
   )
@@ -48,12 +49,7 @@ export default function LaptopsSections() {
         </div>
 
         {/* Khung chứa ảnh nền */}
-        <div
-          className="group relative h-auto w-full overflow-hidden rounded-2xl bg-cover bg-center bg-no-repeat p-1 sm:px-4 sm:py-2"
-          style={{
-            backgroundImage: `url(${bgProducts})`,
-          }}
-        >
+        <div className="group relative h-auto w-full overflow-hidden rounded-2xl bg-cover bg-center bg-no-repeat p-1 sm:px-4 sm:py-2">
           {/* Nút trái */}
           <Button
             onClick={() => scroll("left")}
@@ -82,7 +78,7 @@ export default function LaptopsSections() {
               </span>
 
               <Link
-                href={`/products/${data?.id}`}
+                href={`/products/1`}
                 className="flex cursor-pointer items-center gap-1 whitespace-nowrap text-primary hover:text-black"
               >
                 Xem tất cả
@@ -103,7 +99,7 @@ export default function LaptopsSections() {
             {isLoading ? (
               <SkeletonCard />
             ) : (
-              data?.products.map((item) => (
+              data?.map((item) => (
                 <div key={item.id} className="w-full">
                   <ProductsCard
                     id={item.id}

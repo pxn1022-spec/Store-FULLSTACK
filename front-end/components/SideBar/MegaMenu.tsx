@@ -6,7 +6,7 @@ import { ChevronRight, Play } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 
-export default function MegaMenu() {
+export default function MegaMenu({ onClose }: { onClose: () => void }) {
   const [activeCategory, setActiveCategory] = useState<MegaCategory | null>(
     null
   )
@@ -64,6 +64,8 @@ export default function MegaMenu() {
                   <Link
                     href={`/products/${child.id}`}
                     className="font-semibold text-orange-500"
+
+                    onClick={onClose}
                   >
                     {child.title}
                   </Link>
@@ -83,7 +85,10 @@ export default function MegaMenu() {
                           size={7}
                           className="shrink-0 fill-red-600 text-red-600"
                         />
-                        <Link href={`/products/${child.id}/${item.series}`}>
+                        <Link
+                          href={`/products/${child.id}/${item.series}`}
+                          onClick={onClose}
+                        >
                           {item.name}
                         </Link>
                       </div>

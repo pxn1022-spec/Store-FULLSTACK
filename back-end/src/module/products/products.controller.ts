@@ -9,13 +9,13 @@ export class ProductsController {
   findOne(@Param('id') id: string) {
     return this.productsService.findOne(+id);
   }
-  @Get('product-detail/:id')
-  findOneProduct(@Param('id') id: string) {
-    return this.productsService.findOneProduct(+id);
-  }
   @Get('categories/:id/:name')
   findBySeries(@Param() params: { id: string; name: string }) {
     const { id, name } = params;
     return this.productsService.findBySeries(+id, name);
+  }
+  @Get('product-detail/:id')
+  findOneProduct(@Param('id') id: string) {
+    return this.productsService.findOneProduct(+id);
   }
 }

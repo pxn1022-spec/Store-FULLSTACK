@@ -5,7 +5,7 @@ import ProductsCard from "@/components/Card/ProductsCard"
 import axios from "axios"
 import useSWR from "swr"
 import { SkeletonCard } from "@/components/Loading/SkeletonCard"
-import { Categories, CategoriesSub } from "@/types/categories.type"
+import { Mega } from "@/types/categories.type"
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL as string
 const fetcher = (url: string) => axios.get(url).then((res) => res.data)
@@ -13,27 +13,35 @@ const fetcher = (url: string) => axios.get(url).then((res) => res.data)
 export default function ProductPage({
   params,
 }: {
-  params: Promise<{ id: string; series: string }>
+  params: Promise<{ slug: string[] }>
 }) {
-  const { id, series } = use(params)
+  const { slug } = use(params)
+  const id = slug[0]
+  const series = slug[1]
+  // Hook 1: Dùng khi CÓ series
+  const { data: detailData } = useSWR<Mega[]>(
+    API_URL && id && series ? `${API_URL}/categories/${id}/${series}` : null,
+    fetcher
+  )
 
-  const endpoint = series
-    ? `${API_URL}/categories/${id}/${series}`
-    : `${API_URL}/categories/${id}`
+  // Hook 2: Dùng khi KHÔNG CÓ series
+  const { data: listData } = useSWR<Mega[]>(
+    API_URL && id && !series ? `${API_URL}/categories/${id}` : null,
+    fetcher
+  )
 
-  const { data, error, isLoading } = useSWR<Categories>(endpoint, fetcher)
-  console.log("id:", id)
-  console.log("series:", series)
-  console.log("endpoint:", endpoint)
-  console.log("data:", data)
+  // Lấy dữ liệu tương ứng
+  const data = series ? detailData : listData
+  console.log(data)
+
   const [sort, setSort] = useState("default")
   const [currentPage, setCurrentPage] = useState(1)
   const itemsPerPage = 12
 
-  const productsList = data?.products || []
+  const productsList = data || []
 
   // Hàm tính giá sau khi giảm để phục vụ việc sắp xếp
-  const getFinalPrice = (item: CategoriesSub) => {
+  const getFinalPrice = (item: Mega) => {
     const price = item.price || 0
     const discount = item.discount_percent || 0
     return discount > 0 ? price * (1 - discount / 100) : price
@@ -61,23 +69,23 @@ export default function ProductPage({
     window.scrollTo({ top: 0, behavior: "smooth" })
   }
 
-  if (isLoading) {
-    return (
-      <div className="mx-auto grid max-w-360 grid-cols-2 gap-6 p-10 lg:grid-cols-4">
-        {Array.from({ length: 8 }).map((_, i) => (
-          <SkeletonCard key={i} />
-        ))}
-      </div>
-    )
-  }
+  // if (isLoading) {
+  //   return (
+  //     <div className="mx-auto grid max-w-360 grid-cols-2 gap-6 p-10 lg:grid-cols-4">
+  //       {Array.from({ length: 8 }).map((_, i) => (
+  //         <SkeletonCard key={i} />
+  //       ))}
+  //     </div>
+  //   )
+  // }
 
-  if (error) {
-    return (
-      <div className="py-20 text-center font-semibold text-red-500">
-        Không tìm thấy danh mục sản phẩm này!
-      </div>
-    )
-  }
+  // if (error) {
+  //   return (
+  //     <div className="py-20 text-center font-semibold text-red-500">
+  //       Không tìm thấy danh mục sản phẩm này!
+  //     </div>
+  //   )
+  // }
 
   return (
     <div className="mx-auto w-full bg-[#f1f4f5] px-5 py-10">
@@ -85,7 +93,7 @@ export default function ProductPage({
         {/* Header */}
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-2xl font-bold text-[#455A64] sm:text-4xl">
-            {data?.category_name || "SẢN PHẨM"}
+            Sản phẩm
           </h2>
 
           {/* Sắp xếp */}
@@ -106,7 +114,7 @@ export default function ProductPage({
 
         {/* Danh sách sản phẩm */}
         <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
-          {currentProducts.map((item: CategoriesSub) => {
+          {currentProducts.map((item: Mega) => {
             const finalPrice =
               item.discount_percent > 0
                 ? Math.ceil(
