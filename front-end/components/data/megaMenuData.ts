@@ -25,8 +25,10 @@ import joystick from "../assets/media/joystick.svg"
 import accesspoint from "../assets/media/access-point.svg"
 import mayin from "../assets/media/print.svg"
 import phone from "../assets/media/smartphone.svg"
+import { StaticImageData } from "next/image"
 
 export interface SubmenuItem {
+  series?: string
   name: string
 }
 
@@ -38,7 +40,7 @@ export interface MenuItem {
 
 export interface MenuChild {
   id?: number
-  icon: string
+  icon: string | StaticImageData
   title: string
   items: MenuItem[]
 }
@@ -182,72 +184,73 @@ const megaMenuData: MegaCategory[] = [
         ],
       },
       {
+        id: 7,
         icon: motherboard,
         title: "MAIN - Bo mạch chủ",
         items: [
-          { name: "ASUS" },
-          { name: "MSI" },
-          { name: "Gigabyte" },
-          { name: "Asrock" },
+          { name: "ASUS", series: "ASUS" },
+          { name: "MSI", series: "MSI" },
+          { name: "Gigabyte", series: "Gigabyte" },
+          { name: "Asrock", series: "Asrock" },
         ],
       },
       {
+        id: 4,
         icon: ram,
         title: "RAM - Bộ nhớ",
         items: [
-          { name: "8GB" },
-          { name: "16GB" },
-          { name: "32GB" },
-          { name: "64GB" },
-          { name: "DDR4" },
-          { name: "DDR5" },
+          { name: "8GB", series: "8gb" },
+          { name: "16GB", series: "16gb" },
+          { name: "32GB", series: "32gb" },
+          { name: "64GB", series: "64gb" },
+          { name: "DDR4", series: "ddr4" },
+          { name: "DDR5", series: "ddr5" },
         ],
       },
       {
+        id: 5,
         icon: powerPSU,
         title: "PSU - Nguồn điện",
         items: [
           { name: "Nguồn ANTEC" },
-          { name: "Nguồn CORSAIR" },
-          { name: "Nguồn Cooler Master" },
-          { name: "Nguồn NZXT" },
-          { name: "Nguồn Gigabyte" },
+          { name: "Nguồn CORSAIR", series: "corsair" },
+          { name: "Nguồn Cooler master", series: "cooler-master" },
+          { name: "Nguồn DEEPCOOL", series: "deepcool" },
+          { name: "Nguồn MSI", series: "msi" },
+          { name: "Nguồn 550W", series: "550w" },
+          { name: "Nguồn 650W", series: "650w" },
+          { name: "Nguồn 750W", series: "750w" },
         ],
       },
       {
+        id: 3,
         icon: gpu,
         title: "GPU - Card Đồ Hoạ",
         items: [
-          { name: "VGA Asus" },
+          { name: "VGA Asus", series: "asus" },
           { name: "VGA Colorful" },
-          { name: "VGA MSI" },
-          { name: "VGA Gigabyte" },
-          { name: "VGA Galax" },
+          { name: "VGA MSI", series: "msi" },
+          { name: "VGA Gigabyte", series: "gigabyte" },
+          { name: "VGA AMD", series: "amd" },
+          { name: "VGA Intel", series: "intel" },
         ],
       },
       {
+        id: 6,
         icon: ups,
-        title: "SSD, HDD - Ổ cứng",
+        title: "SSD - Ổ cứng",
         items: [
-          { name: "SSD" },
-          { name: "HDD" },
-          { name: "SSD SATA" },
-          { name: "Ổ cứng di động" },
-        ],
-      },
-      {
-        icon: fan,
-        title: "FAN - Quạt tản nhiệt",
-        items: [{ name: "Tản nhiệt khí" }, { name: "Tản nhiệt nước" }],
-      },
-      {
-        icon: laptop,
-        title: "Linh kiện Laptop",
-        items: [
-          { name: "Ram" },
-          { name: "Quạt tản nhiệt Laptop" },
-          { name: "Túi chống sốc" },
-          { name: "Balo" },
+          { name: "SSD KINGSTON", series: "kingston" },
+          { name: "SSD SAMSUNG", series: "samsung" },
+          { name: "SSD WD", series: "wd" },
+          { name: "SSD CRUCIAL", series: "crucial" },
+          {
+            name: "500GB - 1TB",
+            submenu: [
+              { name: "500GB", series: "500gb" },
+              { name: "1TB", series: "1tb" },
+            ],
+          },
         ],
       },
     ],
@@ -624,24 +627,24 @@ const megaMenuData: MegaCategory[] = [
     ],
   },
   // Mục 14
-  {
-    id: 14,
-    name: "ĐIỆN THOẠI, ĐỒNG HỒ",
-    icon: phone,
-    children: [
-      {
-        icon: tag,
-        title: "THƯƠNG HIỆU",
-        items: [
-          { name: "Logitech" },
-          { name: "Asus" },
-          { name: "E-Dra" },
-          { name: "Razer" },
-          { name: "Cosair" },
-        ],
-      },
-    ],
-  },
+  // {
+  //   id: 14,
+  //   name: "ĐIỆN THOẠI, ĐỒNG HỒ",
+  //   icon: phone,
+  //   children: [
+  //     {
+  //       icon: tag,
+  //       title: "THƯƠNG HIỆU",
+  //       items: [
+  //         { name: "Logitech" },
+  //         { name: "Asus" },
+  //         { name: "E-Dra" },
+  //         { name: "Razer" },
+  //         { name: "Cosair" },
+  //       ],
+  //     },
+  //   ],
+  // },
 ]
 
 export default megaMenuData

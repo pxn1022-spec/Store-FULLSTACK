@@ -49,7 +49,7 @@ export class ProductsService {
   // lấy serries cpu
   findBySeries(id: number, name: string) {
     return this.prismaService.products.findMany({
-      where: { categories: { id }, cpu_series: { some: { name } } },
+      where: { categories: { id }, product_series: { some: { name } } },
       select: {
         id: true,
         product_name: true,

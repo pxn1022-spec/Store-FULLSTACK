@@ -14,14 +14,14 @@ export default function MegaMenu({ onClose }: { onClose: () => void }) {
 
   return (
     <div
-      className="relative hidden sm:inline"
+      className="relative flex hidden sm:inline"
       onMouseLeave={() => {
         setActiveCategory(null)
         setActiveSubMenu(null)
       }}
     >
       {/* Menu bên trái */}
-      <div className="h-full flex-1 bg-white text-xs font-bold text-gray-600">
+      <div className="flex h-full flex-col justify-between bg-white text-xs font-bold text-gray-600">
         {megaMenuData.map((category) => (
           <div
             key={category.id}
@@ -85,12 +85,18 @@ export default function MegaMenu({ onClose }: { onClose: () => void }) {
                           size={7}
                           className="shrink-0 fill-red-600 text-red-600"
                         />
-                        <Link
-                          href={`/products/${child.id}/${item.series}`}
-                          onClick={onClose}
-                        >
-                          {item.name}
-                        </Link>
+                        {item.submenu ? (
+                          // TH1: Có submenu -> Không cho click chuyển trang, chỉ làm tiêu đề hover
+                          <span className="select-none">{item.name}</span>
+                        ) : (
+                          // TH2: Không có submenu -> Cho click chuyển trang & đóng menu bình thường
+                          <Link
+                            href={`/products/${child.id}/${item.series}`}
+                            onClick={onClose}
+                          >
+                            {item.name}
+                          </Link>
+                        )}
                       </div>
 
                       {item.submenu && (
@@ -112,7 +118,12 @@ export default function MegaMenu({ onClose }: { onClose: () => void }) {
                                 size={10}
                                 className="shrink-0 text-red-500"
                               />
-                              <span>{sub.name}</span>
+                              <Link
+                                href={`/products/${child.id}/${sub.series}`}
+                                onClick={onClose}
+                              >
+                                {sub.name}
+                              </Link>
                             </div>
                           ))}
                         </div>
