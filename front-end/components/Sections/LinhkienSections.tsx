@@ -5,6 +5,7 @@ import ProductsCard from "@/components/Card/ProductsCard"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import Image from "next/image"
 import useSWR from "swr"
+import { Button } from "@/components/ui/button"
 // import { Categories } from "@/types/categories.type"
 import { SkeletonCard } from "../Loading/SkeletonCard"
 import GpuSections from "./GpusSections"
@@ -48,20 +49,23 @@ export default function LinhkienSections() {
         {/* Khung chứa ảnh nền */}
         <div className="group relative h-auto w-full overflow-hidden rounded-2xl bg-cover bg-center bg-no-repeat p-1 sm:px-4 sm:py-2">
           {/* Nút trái */}
-          <button
+          <Button
             onClick={() => scroll("left")}
-            className="absolute top-1/2 left-0 z-20 -translate-x-6 -translate-y-1/2 cursor-pointer rounded-full bg-white p-2 opacity-0 shadow transition-all duration-500 ease-in-out group-hover:translate-x-4 group-hover:opacity-100 hover:bg-red-400"
+            variant={"buttonCircle"}
+            className="absolute top-1/2 left-0 z-20 h-12 w-12 -translate-x-6 -translate-y-1/2 cursor-pointer rounded-full opacity-0 shadow transition-all duration-500 ease-in-out group-hover:translate-x-4 group-hover:opacity-100"
           >
-            <ChevronLeft size={30} />
-          </button>
+            <ChevronLeft color="white" />
+          </Button>
 
           {/* Nút phải */}
-          <button
+          <Button
             onClick={() => scroll("right")}
-            className="absolute top-1/2 right-0 z-20 translate-x-6 -translate-y-1/2 cursor-pointer rounded-full bg-white p-2 opacity-0 shadow transition-all duration-500 ease-in-out group-hover:-translate-x-4 group-hover:opacity-100 hover:bg-red-400"
+            type="button"
+            variant={"buttonCircle"}
+            className="absolute top-1/2 right-0 z-20 h-12 w-12 translate-x-6 -translate-y-1/2 cursor-pointer rounded-full opacity-0 shadow transition-all duration-500 ease-in-out group-hover:-translate-x-4 group-hover:opacity-100"
           >
-            <ChevronRight size={30} />
-          </button>
+            <ChevronRight color="white" />
+          </Button>
 
           {/* Tiêu đề */}
           <div className="w-full">

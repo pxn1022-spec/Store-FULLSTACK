@@ -1,10 +1,6 @@
 "use client"
-
 import { useState } from "react"
-import megaMenuData, {
-  MegaCategory,
-  MenuItem,
-} from "@/components/data/megaMenuData"
+import megaMenuData from "@/components/data/megaMenuData"
 import {
   SquareMenu,
   TicketPercent,
@@ -18,8 +14,9 @@ import {
 } from "lucide-react"
 import Cart from "../Header/Cart"
 import Image from "next/image"
+import Link from "next/link"
 
-export default function MegaMenuMobile() {
+export default function MegaMenuMobile({ onClose }: { onClose: () => void }) {
   const [menuOpen, setOpenMenu] = useState(false)
   // Lưu ID của Category và Submenu để toggle dễ dàng
   const [activeCategoryId, setActiveCategoryId] = useState<
@@ -93,24 +90,32 @@ export default function MegaMenuMobile() {
                       key={index}
                       className="border-t border-transparent [background-image:linear-gradient(to_right,#ffffff,#ffffff),linear-gradient(to_right,rgb(255,0,0),rgb(255,127,0),rgb(255,255,0),rgb(0,255,0),rgb(0,0,255),rgb(75,0,130),rgb(148,0,211))] [background-clip:padding-box,_border-box] bg-origin-border"
                     >
-                      <div className="px-6 py-3 font-semibold text-orange-500">
+                      <Link
+                        href={`/products/${child.id}`}
+                        className="px-6 py-3 font-semibold text-orange-500"
+                        onClick={onClose}
+                      >
                         {child.title}
-                      </div>
+                      </Link>
 
                       {child.items.map((item, i) => (
                         <div key={i}>
                           {/* Item */}
-                          <div
-                            onClick={() =>
-                              setActiveItemName(
-                                activeItemName === item.name ? null : item.name
-                              )
-                            }
-                            className="flex w-full cursor-pointer items-center justify-between px-8 py-2 hover:bg-gray-100"
-                          >
+                          <div className="flex w-full cursor-pointer items-center justify-between px-8 py-2 text-gray-500 hover:bg-orange-500 hover:text-white">
                             <div className="flex items-center gap-2">
                               <Play size={7} fill="#e53935" color="#e53935" />
-                              <span>{item.name}</span>
+                              {item.submenu ? (
+                                // TH1: Có submenu -> Không cho click chuyển trang, chỉ làm tiêu đề hover
+                                <span className="select-none">{item.name}</span>
+                              ) : (
+                                // TH2: Không có submenu -> Cho click chuyển trang & đóng menu bình thường
+                                <Link
+                                  href={`/products/${child.id}/${item.series}`}
+                                  onClick={onClose}
+                                >
+                                  {item.name}
+                                </Link>
+                              )}
                             </div>
                             {item.submenu && (
                               <ChevronDown
@@ -137,7 +142,11 @@ export default function MegaMenuMobile() {
                                     fill="#e53935"
                                     color="#e53935"
                                   />
-                                  <span>{sub.name}</span>
+                                  <Link
+                                    href={`/products/${child.id}/${sub.series}`}
+                                  >
+                                    {sub.name}
+                                  </Link>
                                 </div>
                               ))}
                             </div>

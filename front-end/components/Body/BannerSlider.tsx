@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import Image from "next/image"
-
+import { Button } from "@/components/ui/button"
 export default function BannerSlider() {
   const images = [
     "https://res.cloudinary.com/lkzhlhbo/image/upload/v1785552525/Khuyen-mai-laptop-07-2026-1_ofcdfp.webp",
@@ -46,21 +46,22 @@ export default function BannerSlider() {
           ))}
         </div>
 
-        {/* Nút trái */}
-        <button
+        <Button
           onClick={prevSlide}
-          className="absolute top-1/2 left-0 z-20 -translate-x-6 -translate-y-1/2 cursor-pointer rounded-full bg-white/80 p-2 opacity-0 shadow transition-all duration-500 ease-in-out group-hover:translate-x-4 group-hover:opacity-100 hover:bg-red-400"
+          variant={"buttonCircle"}
+          className="absolute top-1/2 left-0 z-20 -translate-x-6 -translate-y-1/2 cursor-pointer opacity-0 shadow transition-all duration-500 ease-in-out group-hover:translate-x-2 group-hover:opacity-100"
         >
           <ChevronLeft />
-        </button>
+        </Button>
 
         {/* Nút phải */}
-        <button
+        <Button
           onClick={nextSlide}
-          className="absolute top-1/2 right-0 z-20 translate-x-6 -translate-y-1/2 cursor-pointer rounded-full bg-white/80 p-2 opacity-0 shadow transition-all duration-500 ease-in-out group-hover:-translate-x-4 group-hover:opacity-100 hover:bg-red-400"
+          variant={"buttonCircle"}
+          className="absolute top-1/2 right-0 z-20 translate-x-6 -translate-y-1/2 cursor-pointer opacity-0 shadow transition-all duration-500 ease-in-out group-hover:-translate-x-2 group-hover:opacity-100"
         >
           <ChevronRight />
-        </button>
+        </Button>
 
         {/* Chấm tròn */}
         <div className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center justify-center gap-2 p-1">

@@ -53,11 +53,10 @@ export default function LaptopsSections() {
           {/* Nút trái */}
           <Button
             onClick={() => scroll("left")}
-            type="button"
             variant={"buttonCircle"}
             className="absolute top-1/2 left-0 z-20 h-12 w-12 -translate-x-6 -translate-y-1/2 cursor-pointer rounded-full opacity-0 shadow transition-all duration-500 ease-in-out group-hover:translate-x-4 group-hover:opacity-100"
           >
-            <ChevronLeft size={20} color="white" />
+            <ChevronLeft color="white" />
           </Button>
 
           {/* Nút phải */}

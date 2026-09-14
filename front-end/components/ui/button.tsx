@@ -9,7 +9,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         buttonCircle:
-          "rounded-full bg-red-500 p-2 text-white transition hover:bg-destructive/80",
+          "rounded-full bg-red-500 p-5 text-white transition hover:bg-destructive/80",
         default: "bg-primary text-primary-foreground hover:bg-primary/80",
         outline:
           "rounded-sm border-border bg-input/30 hover:bg-input/50 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
@@ -29,6 +29,7 @@ const buttonVariants = cva(
         xs: "h-6 gap-1 px-2.5 text-xs has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 [&_svg:not([class*='size-'])]:size-3",
         sm: "h-8 gap-1 px-3 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
         lg: "h-10 gap-1.5 px-4 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3",
+
         icon: "size-9",
         "icon-xs": "size-6 [&_svg:not([class*='size-'])]:size-3",
         "icon-sm": "size-8",

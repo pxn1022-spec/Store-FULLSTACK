@@ -55,7 +55,7 @@ export interface MegaCategory {
 const megaMenuData: MegaCategory[] = [
   {
     id: 1,
-    name: "PC GIÁ RẺ",
+    name: "PC GIÁ RẺ (Demo)",
     icon: towerPc,
     children: [
       {
@@ -91,7 +91,7 @@ const megaMenuData: MegaCategory[] = [
   // mục 2
   {
     id: 2,
-    name: "LAPTOP,MACBOOK,IMAC",
+    name: "LAPTOP,MACBOOK,IMAC (Demo)",
     icon: laptop,
     children: [
       {
@@ -161,7 +161,7 @@ const megaMenuData: MegaCategory[] = [
       },
     ],
   },
-  // mục 3
+
   // mục 3
   {
     id: 3,
@@ -259,7 +259,7 @@ const megaMenuData: MegaCategory[] = [
   // mục 4
   {
     id: 4,
-    name: "MÀN HÌNH MÁY TÍNH",
+    name: "MÀN HÌNH MÁY TÍNH (Demo)",
     icon: monitor,
     children: [
       {
@@ -357,7 +357,7 @@ const megaMenuData: MegaCategory[] = [
   // Mục 5
   {
     id: 5,
-    name: "BÀN, GHẾ GAMING",
+    name: "BÀN, GHẾ GAMING (Demo)",
     icon: chair,
     children: [
       {
@@ -407,7 +407,7 @@ const megaMenuData: MegaCategory[] = [
   // Mục 6
   {
     id: 6,
-    name: "BÀN PHÍM",
+    name: "BÀN PHÍM (Demo)",
     icon: keyboard,
     children: [
       {
@@ -449,7 +449,7 @@ const megaMenuData: MegaCategory[] = [
   // Mục 7
   {
     id: 7,
-    name: "Chuột,Lót Chuột",
+    name: "Chuột,Lót Chuột (Demo)",
     icon: mousepad,
     children: [
       {
@@ -484,7 +484,7 @@ const megaMenuData: MegaCategory[] = [
   // Mục 8
   {
     id: 8,
-    name: "TAI NGHE,LOA,MICRO",
+    name: "TAI NGHE,LOA,MICRO (Demo)",
     icon: headphone,
     children: [
       {
@@ -534,7 +534,7 @@ const megaMenuData: MegaCategory[] = [
   // Mục 9
   {
     id: 9,
-    name: "THIẾT BỊ CHƠI GAME",
+    name: "THIẾT BỊ CHƠI GAME (Demo)",
     icon: joystick,
     children: [
       {
@@ -553,7 +553,7 @@ const megaMenuData: MegaCategory[] = [
   // Mục 10
   {
     id: 10,
-    name: "PHỤ KIỆN CHÍNH HÃNG",
+    name: "PHỤ KIỆN CHÍNH HÃNG (Demo)",
     icon: adaptor,
     children: [
       {
@@ -572,7 +572,7 @@ const megaMenuData: MegaCategory[] = [
   // Mục 11
   {
     id: 11,
-    name: "THIẾT BỊ MẠNG",
+    name: "THIẾT BỊ MẠNG (Demo)",
     icon: accesspoint,
     children: [
       {
@@ -591,7 +591,7 @@ const megaMenuData: MegaCategory[] = [
   // Mục 12
   {
     id: 12,
-    name: "PHẦN MỀM, THIẾT BỊ VĂN PHÒNG",
+    name: "PHẦN MỀM, THIẾT BỊ VĂN PHÒNG (Demo)",
     icon: mayin,
     children: [
       {
@@ -610,7 +610,7 @@ const megaMenuData: MegaCategory[] = [
   // Mục 13
   {
     id: 13,
-    name: "GIA DỤNG, THIẾT BỊ THÔNG MINH",
+    name: "GIA DỤNG, THIẾT BỊ THÔNG MINH (Demo)",
     icon: air,
     children: [
       {
