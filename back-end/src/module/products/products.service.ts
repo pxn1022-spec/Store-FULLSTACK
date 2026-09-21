@@ -10,29 +10,7 @@ export class ProductsService {
       where: {
         category_id: Number(id),
       },
-      // select: {
-      //   id: true,
-      //   category_name: true,
-      //   products: {
-      //     take: 12,
-      //     select: {
-      //       id: true,
-      //       product_name: true,
-      //       price: true,
-      //       discount_percent: true,
-      //       // Lấy danh sách hình ảnh
-      //       product_images: {
-      //         select: {
-      //           image_url: true,
-      //         },
-      //       },
-      //     },
-      //   },
-      // },
-      // select: {
-      //   id: true,
-      //   produc,
-      // },
+
       select: {
         id: true,
         product_name: true,

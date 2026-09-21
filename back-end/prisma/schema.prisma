@@ -159,7 +159,7 @@ model roles {
 
 model users {
   id         Int           @id @default(autoincrement())
-  role_id    Int
+  role_id    Int           @default(3)
   username   String        @unique(map: "username") @db.VarChar(50)
   email      String        @unique(map: "email") @db.VarChar(100)
   password   String        @db.VarChar(255)
@@ -170,11 +170,25 @@ model users {
   status     users_status? @default(ACTIVE)
   created_at DateTime?     @default(now()) @db.Timestamp(0)
   updated_at DateTime?     @default(now()) @db.Timestamp(0)
+  refresh_tokens refresh_tokens[]
   cart       cart?
   orders     orders[]
   roles      roles         @relation(fields: [role_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "users_ibfk_1")
 
   @@index([role_id], map: "role_id")
+}
+model refresh_tokens {
+  id         Int      @id @default(autoincrement())
+  user_id    Int
+  token_hash String   @unique @db.VarChar(255)
+  expires_at DateTime
+  created_at DateTime @default(now())
+  revoked_at DateTime?
+
+  users users @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([user_id])
+  @@index([expires_at])
 }
 
 model product_series {

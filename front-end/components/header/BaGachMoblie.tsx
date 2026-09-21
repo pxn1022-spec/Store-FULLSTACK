@@ -52,6 +52,7 @@ export default function BaGachMoBile() {
         {/* Khối hiển thị MegaMenuMobile khi menuOpen = true */}
         <MegaMenuMobile onClose={() => setOpen(false)} />
       </div>
+      {/* onClose={() => setOpen(false) */}
     </div>
   )
 }
