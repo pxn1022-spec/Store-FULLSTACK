@@ -13,7 +13,7 @@ import { Mega } from "@/types/categories.type"
 const API_URL = process.env.NEXT_PUBLIC_API_URL as string
 const fetcher = (url: string) => axios.get(url).then((res) => res.data)
 export default function LinhkienSections() {
-  const { data, error, isLoading } = useSWR<Mega[]>(
+  const { data, error, isLoading } = useSWR<Mega>(
     API_URL ? `${API_URL}/categories/2` : null,
     fetcher
   )
@@ -51,20 +51,19 @@ export default function LinhkienSections() {
           {/* Nút trái */}
           <Button
             onClick={() => scroll("left")}
-            variant={"buttonCircle"}
-            className="absolute top-1/2 left-0 z-20 h-12 w-12 -translate-x-6 -translate-y-1/2 cursor-pointer rounded-full opacity-0 shadow transition-all duration-500 ease-in-out group-hover:translate-x-4 group-hover:opacity-100"
+            variant={"banner"}
+            className="absolute top-1/2 left-0 z-20 h-12 w-12 -translate-x-6 -translate-y-1/2 cursor-pointer opacity-0 shadow transition-all duration-500 ease-in-out group-hover:translate-x-4 group-hover:opacity-100"
           >
-            <ChevronLeft color="white" />
+            <ChevronLeft className="size-5 -translate-x-px" />
           </Button>
 
           {/* Nút phải */}
           <Button
             onClick={() => scroll("right")}
-            type="button"
-            variant={"buttonCircle"}
-            className="absolute top-1/2 right-0 z-20 h-12 w-12 translate-x-6 -translate-y-1/2 cursor-pointer rounded-full opacity-0 shadow transition-all duration-500 ease-in-out group-hover:-translate-x-4 group-hover:opacity-100"
+            variant={"banner"}
+            className="absolute top-1/2 right-0 z-20 h-12 w-12 translate-x-6 -translate-y-1/2 cursor-pointer opacity-0 shadow transition-all duration-500 ease-in-out group-hover:-translate-x-4 group-hover:opacity-100"
           >
-            <ChevronRight color="white" />
+            <ChevronRight className="size-5 translate-x-px" />
           </Button>
 
           {/* Tiêu đề */}
@@ -92,7 +91,7 @@ export default function LinhkienSections() {
             {isLoading ? (
               <SkeletonCard />
             ) : (
-              data?.map((item) => (
+              data?.products.map((item) => (
                 <div key={item.id} className="w-full">
                   <ProductsCard
                     id={item.id}
