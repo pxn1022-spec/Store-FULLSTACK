@@ -8,15 +8,15 @@ export interface ProductsDrop {
   price: number
   discount_percent: number
   image_url: string
-  old_price?: number | null
+  sale_price: number
 }
 export default function ProductsCard({
   product_name,
   id,
   image_url,
   price,
+  sale_price,
   discount_percent,
-  old_price,
 }: ProductsDrop) {
   return (
     <div className="flex flex-col justify-between rounded-lg border border-gray-100 bg-white p-3 shadow-sm transition-shadow duration-300 hover:shadow-md">
@@ -60,12 +60,12 @@ export default function ProductsCard({
               discount_percent > 0 ? "text-gray-400" : "invisible"
             }`}
           >
-            {Number(old_price).toLocaleString("vi-VN")}đ
+            {Number(price).toLocaleString("vi-VN")}đ
           </span>
 
           {/* Giá bán */}
           <div className="text-lg font-bold text-primary sm:text-2xl">
-            {Number(price).toLocaleString("vi-VN")}đ
+            {Number(sale_price).toLocaleString("vi-VN")}đ
           </div>
         </div>
         <Button variant="destructive">LIÊN HỆ</Button>

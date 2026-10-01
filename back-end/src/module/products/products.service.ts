@@ -12,13 +12,13 @@ export class ProductsService {
 
     if (sort === 'price_asc') {
       orderBy = {
-        price: 'asc',
+        sale_price: 'asc',
       };
     }
 
     if (sort === 'price_desc') {
       orderBy = {
-        price: 'desc',
+        sale_price: 'desc',
       };
     }
 
@@ -45,6 +45,7 @@ export class ProductsService {
           product_name: true,
           price: true,
           discount_percent: true,
+          sale_price: true,
 
           product_images: {
             select: {
@@ -92,13 +93,13 @@ export class ProductsService {
 
     if (sort === 'price_asc') {
       orderBy = {
-        price: 'asc',
+        sale_price: 'asc',
       };
     }
 
     if (sort === 'price_desc') {
       orderBy = {
-        price: 'desc',
+        sale_price: 'desc',
       };
     }
 
@@ -133,6 +134,7 @@ export class ProductsService {
           id: true,
           product_name: true,
           price: true,
+          sale_price: true,
           discount_percent: true,
 
           product_images: {
@@ -175,6 +177,7 @@ export class ProductsService {
         sku: true,
         price: true,
         discount_percent: true,
+        sale_price: true,
         quantity: true,
         sold: true,
         short_description: true,
@@ -214,68 +217,68 @@ export class ProductsService {
     return product;
   }
   // lấy tất cả
-  async findAll(page: number, limit: number, sort?: string) {
-    const skip = (page - 1) * limit;
+  // async findAll(page: number, limit: number, sort?: string) {
+  //   const skip = (page - 1) * limit;
 
-    let orderBy = {};
+  //   let orderBy = {};
 
-    if (sort === 'price_asc') {
-      orderBy = {
-        price: 'asc',
-      };
-    }
+  //   if (sort === 'price_asc') {
+  //     orderBy = {
+  //       price: 'asc',
+  //     };
+  //   }
 
-    if (sort === 'price_desc') {
-      orderBy = {
-        price: 'desc',
-      };
-    }
+  //   if (sort === 'price_desc') {
+  //     orderBy = {
+  //       price: 'desc',
+  //     };
+  //   }
 
-    if (sort === 'oldest') {
-      orderBy = {
-        created_at: 'asc',
-      };
-    }
+  //   if (sort === 'oldest') {
+  //     orderBy = {
+  //       created_at: 'asc',
+  //     };
+  //   }
 
-    if (sort === 'newest') {
-      orderBy = {
-        created_at: 'desc',
-      };
-    }
+  //   if (sort === 'newest') {
+  //     orderBy = {
+  //       created_at: 'desc',
+  //     };
+  //   }
 
-    const [products, total] = await Promise.all([
-      this.prismaService.products.findMany({
-        select: {
-          id: true,
-          product_name: true,
-          price: true,
-          discount_percent: true,
+  //   const [products, total] = await Promise.all([
+  //     this.prismaService.products.findMany({
+  //       select: {
+  //         id: true,
+  //         product_name: true,
+  //         price: true,
+  //         discount_percent: true,
 
-          product_images: {
-            select: {
-              image_url: true,
-            },
-          },
-        },
-        orderBy,
-        skip,
-        take: limit,
-      }),
+  //         product_images: {
+  //           select: {
+  //             image_url: true,
+  //           },
+  //         },
+  //       },
+  //       orderBy,
+  //       skip,
+  //       take: limit,
+  //     }),
 
-      this.prismaService.products.count(),
-    ]);
+  //     this.prismaService.products.count(),
+  //   ]);
 
-    const totalPages = Math.ceil(total / limit);
+  //   const totalPages = Math.ceil(total / limit);
 
-    return {
-      products,
+  //   return {
+  //     products,
 
-      pagination: {
-        page,
-        limit,
-        total,
-        totalPages,
-      },
-    };
-  }
+  //     pagination: {
+  //       page,
+  //       limit,
+  //       total,
+  //       totalPages,
+  //     },
+  //   };
+  // }
 }

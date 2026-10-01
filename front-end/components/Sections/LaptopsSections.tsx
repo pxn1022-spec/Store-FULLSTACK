@@ -3,10 +3,8 @@ import { useRef } from "react"
 import { Button } from "../ui/button"
 import axios from "axios"
 import useSWR, { mutate } from "swr"
-
 import ProductsCard from "@/components/Card/ProductsCard"
 import { ChevronLeft, ChevronRight } from "lucide-react"
-// import { Categories } from "@/types/categories.type"
 import Image from "next/image"
 import { SkeletonCard } from "../Loading/SkeletonCard"
 import Link from "next/link"
@@ -103,16 +101,8 @@ export default function LaptopsSections() {
                     id={item.id}
                     image_url={item.product_images?.[0].image_url}
                     product_name={item.product_name}
-
-                    price={
-                      item.discount_percent > 0
-                        ? Math.ceil(
-                            (item.price * (1 - item.discount_percent / 100)) /
-                              1000
-                          ) * 1000
-                        : item.price
-                    }
-                    old_price={item.discount_percent > 0 ? item.price : null}
+                    price={item.price}
+                    sale_price={item.sale_price}
                     discount_percent={item.discount_percent}
                   />
                 </div>

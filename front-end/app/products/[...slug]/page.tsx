@@ -144,21 +144,14 @@ export default function ProductPage({
 
         <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
           {productsList.map((item: Products) => {
-            const finalPrice =
-              item.discount_percent > 0
-                ? Math.ceil(
-                    (item.price * (1 - item.discount_percent / 100)) / 1000
-                  ) * 1000
-                : item.price
-
             return (
               <ProductsCard
                 key={item.id}
                 id={item.id}
                 image_url={item.product_images?.[0]?.image_url}
                 product_name={item.product_name}
-                price={finalPrice}
-                old_price={item.discount_percent > 0 ? item.price : null}
+                price={item.price}
+                sale_price={item.sale_price}
                 discount_percent={item.discount_percent}
               />
             )

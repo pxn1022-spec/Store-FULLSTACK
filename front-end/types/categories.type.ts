@@ -4,7 +4,7 @@ export interface Products {
   price: number
   discount_percent: number
   product_images: ProductImage[]
-  old_price?: number | null
+  sale_price: number
 }
 
 export interface ProductImage {

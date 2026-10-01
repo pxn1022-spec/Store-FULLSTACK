@@ -6,8 +6,6 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
 import Image from "next/image"
 import useSWR from "swr"
 import { Button } from "@/components/ui/button"
-import Link from "next/link"
-// import { Categories } from "@/types/categories.type"
 import { SkeletonCard } from "../Loading/SkeletonCard"
 import GpuSections from "./GpusSections"
 import { Mega } from "@/types/categories.type"
@@ -97,18 +95,9 @@ export default function LinhkienSections() {
                   <ProductsCard
                     id={item.id}
                     image_url={item.product_images?.[0].image_url}
-
                     product_name={item.product_name}
-                    // brand_name={item.brands.brand_name}
-                    price={
-                      item.discount_percent > 0
-                        ? Math.ceil(
-                            (item.price * (1 - item.discount_percent / 100)) /
-                              1000
-                          ) * 1000
-                        : item.price
-                    }
-                    old_price={item.discount_percent > 0 ? item.price : null}
+                    price={item.price}
+                    sale_price={item.sale_price}
                     discount_percent={item.discount_percent}
                   />
                 </div>

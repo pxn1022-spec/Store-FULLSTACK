@@ -127,6 +127,7 @@ model products {
   sku                    String                   @unique(map: "sku") @db.VarChar(100)
   price                  Int                      @default(0)
   discount_percent       Int                      @default(0)
+  sale_price             Decimal?                 @db.Decimal(15, 0)
   quantity               Int?                     @default(0)
   sold                   Int?                     @default(0)
   short_description      String?                  @db.VarChar(500)
@@ -158,34 +159,34 @@ model roles {
 }
 
 model users {
-  id         Int           @id @default(autoincrement())
-  role_id    Int           @default(3)
-  username   String        @unique(map: "username") @db.VarChar(50)
-  email      String        @unique(map: "email") @db.VarChar(100)
-  password   String        @db.VarChar(255)
-  full_name  String        @db.VarChar(100)
-  phone      String?       @db.VarChar(20)
-  gender     users_gender? @default(Other)
-  birthday   DateTime?     @db.Date
-  status     users_status? @default(ACTIVE)
-  created_at DateTime?     @default(now()) @db.Timestamp(0)
-  updated_at DateTime?     @default(now()) @db.Timestamp(0)
+  id             Int              @id @default(autoincrement())
+  role_id        Int              @default(3)
+  username       String           @unique(map: "username") @db.VarChar(50)
+  email          String           @unique(map: "email") @db.VarChar(100)
+  password       String           @db.VarChar(255)
+  full_name      String           @db.VarChar(100)
+  phone          String?          @db.VarChar(20)
+  gender         users_gender?    @default(Other)
+  birthday       DateTime?        @db.Date
+  status         users_status?    @default(ACTIVE)
+  created_at     DateTime?        @default(now()) @db.Timestamp(0)
+  updated_at     DateTime?        @default(now()) @db.Timestamp(0)
+  cart           cart?
+  orders         orders[]
   refresh_tokens refresh_tokens[]
-  cart       cart?
-  orders     orders[]
-  roles      roles         @relation(fields: [role_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "users_ibfk_1")
+  roles          roles            @relation(fields: [role_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "users_ibfk_1")
 
   @@index([role_id], map: "role_id")
 }
-model refresh_tokens {
-  id         Int      @id @default(autoincrement())
-  user_id    Int
-  token_hash String   @unique @db.VarChar(255)
-  expires_at DateTime
-  created_at DateTime @default(now())
-  revoked_at DateTime?
 
-  users users @relation(fields: [user_id], references: [id], onDelete: Cascade)
+model refresh_tokens {
+  id         Int       @id @default(autoincrement())
+  user_id    Int
+  token_hash String    @unique @db.VarChar(255)
+  expires_at DateTime
+  created_at DateTime  @default(now())
+  revoked_at DateTime?
+  users      users     @relation(fields: [user_id], references: [id], onDelete: Cascade)
 
   @@index([user_id])
   @@index([expires_at])

@@ -25,13 +25,6 @@ export default function ProductDetailPage({
   )
   const [quantity, setQuantity] = useState(1)
 
-  // Tính giá khuyến mãi
-  const finalPrice = (item: ProductDetail) => {
-    const price = item.price || 0
-    const discount = item.discount_percent || 0
-    return discount > 0 ? price * (1 - discount / 100) : price
-  }
-  const lastPrice: number = data ? finalPrice(data) : 0
   return (
     <div className="min-h-screen w-full bg-[#f1f4f5] px-5 py-5">
       <div className="mx-auto max-w-360 space-y-4">
@@ -102,7 +95,7 @@ export default function ProductDetailPage({
               {/* Khối Giá tiền */}
               <div className="mt-4 flex items-baseline gap-4 rounded-xl bg-gray-50 p-4">
                 <span className="text-xl font-extrabold text-[#FF5252] sm:text-3xl">
-                  {lastPrice.toLocaleString("vi-VN")} đ
+                  {Number(data?.sale_price || 0).toLocaleString("vi-VN")} đ
                 </span>
                 {data?.discount_percent && data.discount_percent > 0 && (
                   <>

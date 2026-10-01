@@ -3,10 +3,8 @@ import { useRef } from "react"
 import axios from "axios"
 import ProductsCard from "@/components/Card/ProductsCard"
 import { ChevronLeft, ChevronRight } from "lucide-react"
-import Image from "next/image"
 import useSWR from "swr"
 import { Button } from "@/components/ui/button"
-// import { Categories } from "@/types/categories.type"
 import { SkeletonCard } from "../Loading/SkeletonCard"
 import { Mega } from "@/types/categories.type"
 const API_URL = process.env.NEXT_PUBLIC_API_URL as string
@@ -16,7 +14,6 @@ export default function GpuSections() {
     API_URL ? `${API_URL}/categories/3` : null,
     fetcher
   )
-
   const cpus = data
   // ======================
   const sliderRef = useRef<HTMLDivElement | null>(null)
@@ -67,14 +64,8 @@ export default function GpuSections() {
 
                 product_name={item.product_name}
                 // brand_name={item.brands.brand_name}
-                price={
-                  item.discount_percent > 0
-                    ? Math.ceil(
-                        (item.price * (1 - item.discount_percent / 100)) / 1000
-                      ) * 1000
-                    : item.price
-                }
-                old_price={item.discount_percent > 0 ? item.price : null}
+                price={item.price}
+                sale_price={item.sale_price}
                 discount_percent={item.discount_percent}
               />
             </div>

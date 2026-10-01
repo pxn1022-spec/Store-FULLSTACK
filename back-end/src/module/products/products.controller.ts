@@ -34,13 +34,13 @@ export class ProductsController {
     return this.productsService.findOneProduct(+id);
   }
 
-  @Public()
-  @Get('product-all')
-  findAll(
-    @Query('page') page = '1',
-    @Query('limit') limit = '12',
-    @Query('sort') sort?: string,
-  ) {
-    return this.productsService.findAll(+page, +limit, sort);
-  }
+  // @Public()
+  // @Get('product-all')
+  // findAll(
+  //   @Query('page') page = '1',
+  //   @Query('limit') limit = '12',
+  //   @Query('sort') sort?: string,
+  // ) {
+  //   return this.productsService.findAll(+page, +limit, sort);
+  // }
 }

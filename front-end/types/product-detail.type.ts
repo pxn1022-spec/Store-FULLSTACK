@@ -3,6 +3,7 @@ export interface ProductDetail {
   product_name: string
   sku: string
   price: number
+  sale_price: number
   discount_percent: number
   quantity: number
   sold: number
