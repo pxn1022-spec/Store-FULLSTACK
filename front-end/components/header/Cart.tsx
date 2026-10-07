@@ -16,7 +16,7 @@ function Cart() {
       />
 
       {/* Text */}
-      <span className="hidden text-sm font-medium text-gray-600 transition-colors md:inline">
+      <span className="hidden text-sm font-medium text-muted-foreground transition-colors md:inline">
         Giỏ hàng
       </span>
     </button>

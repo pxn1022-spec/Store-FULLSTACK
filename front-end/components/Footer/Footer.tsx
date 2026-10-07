@@ -3,7 +3,7 @@ import LastFooter from "./LastFooter"
 
 export default function Footer() {
   return (
-    <div className="mx-auto w-full bg-gray-200 pt-8">
+    <div className="mx-auto w-full bg-secondary pt-8">
       <FirstFooter />
       <LastFooter />
     </div>

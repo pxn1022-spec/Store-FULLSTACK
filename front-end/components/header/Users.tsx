@@ -13,8 +13,12 @@ function Users() {
       />
 
       <div className="hidden flex-col text-left leading-5 md:flex">
-        <span className="text-sm font-medium text-gray-600">Đăng nhập</span>
-        <span className="text-sm font-medium text-gray-600">Đăng ký</span>
+        <span className="text-sm font-medium text-muted-foreground">
+          Đăng nhập
+        </span>
+        <span className="text-sm font-medium text-muted-foreground">
+          Đăng ký
+        </span>
       </div>
     </Link>
   )

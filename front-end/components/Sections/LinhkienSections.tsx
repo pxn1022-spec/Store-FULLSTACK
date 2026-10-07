@@ -31,7 +31,7 @@ export default function LinhkienSections() {
   }
 
   return (
-    <div className="w-full bg-gray-200">
+    <div className="w-full bg-secondary">
       {/* Khung chứa giới hạn chiều rộng */}
       <div className="mx-auto min-h-125 max-w-360">
         <div className="mb-4 transition-transform duration-500 ease-out hover:scale-105">
@@ -46,7 +46,7 @@ export default function LinhkienSections() {
         </div>
 
         {/* Khung chứa ảnh nền */}
-        <div className="group relative h-auto w-full overflow-hidden rounded-2xl bg-cover bg-center bg-no-repeat p-1 sm:px-4 sm:py-2">
+        <div className="group relative h-auto w-full overflow-hidden border border-b-0 bg-cover bg-center bg-no-repeat p-1 sm:px-4 sm:py-2">
           {/* Nút trái */}
           <Button
             onClick={() => scroll("left")}
@@ -66,7 +66,7 @@ export default function LinhkienSections() {
           </Button>
 
           {/* Tiêu đề */}
-          <div className="w-full">
+          <div className="w-full border-b-2 border-ring">
             {/* Tiêu đề + Xem tất cả */}
             <div className="flex w-full items-center justify-between">
               <a
@@ -76,9 +76,6 @@ export default function LinhkienSections() {
                 Linh Kiện Máy Tính
               </a>
             </div>
-
-            {/* Đường gạch */}
-            <div className="mt-2 h-px w-full bg-white"></div>
           </div>
 
           {/* Danh sách sản phẩm Cpu*/}

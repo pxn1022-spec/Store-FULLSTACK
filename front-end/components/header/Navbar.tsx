@@ -16,7 +16,7 @@ export default function Navbar() {
 
   return (
     <div className="flex items-center justify-center shadow-lg">
-      <nav className="relative hidden w-360 items-center justify-between px-6 py-2 text-sm font-bold text-gray-600 shadow-lg sm:flex">
+      <nav className="relative hidden w-360 items-center justify-between px-6 py-2 text-sm font-bold text-muted-foreground shadow-lg sm:flex">
         {/* Danh mục sản phẩm */}
         <button
           onClick={() => setOpen(!open)}

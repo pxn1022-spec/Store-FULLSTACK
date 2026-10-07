@@ -21,7 +21,7 @@ export default function MegaMenu({ onClose }: { onClose: () => void }) {
       }}
     >
       {/* Menu bên trái */}
-      <div className="flex h-full flex-col justify-between bg-white text-xs font-bold text-gray-600">
+      <div className="flex h-full flex-col justify-between border-1 bg-background text-xs font-bold text-muted-foreground">
         {megaMenuData.map((category) => (
           <div
             key={category.id}
@@ -31,7 +31,7 @@ export default function MegaMenu({ onClose }: { onClose: () => void }) {
             }}
             className={`flex cursor-pointer items-center gap-3 px-4 py-3 transition ${
               activeCategory?.id === category.id
-                ? "bg-orange-500 text-white"
+                ? "bg-chart-2 text-white"
                 : "hover:bg-gray-100"
             }`}
           >
@@ -49,7 +49,7 @@ export default function MegaMenu({ onClose }: { onClose: () => void }) {
 
       {/* Mega Menu bên phải - dùng left-full để bám sát mép menu trái */}
       {activeCategory && (
-        <div className="absolute top-0 left-60 z-50 min-h-full w-[800px] border-l border-gray-100 bg-white p-6 shadow-xl">
+        <div className="absolute top-0 left-60 z-50 min-h-full w-[800px] bg-background p-6 shadow-xl">
           <div className="grid grid-cols-4 gap-8">
             {activeCategory.children.map((child, index) => (
               <div key={index}>
@@ -63,7 +63,7 @@ export default function MegaMenu({ onClose }: { onClose: () => void }) {
                   />
                   <Link
                     href={`/products/${child.id}`}
-                    className="font-semibold text-orange-500"
+                    className="font-semibold text-chart-2"
 
                     onClick={onClose}
                   >
@@ -75,7 +75,7 @@ export default function MegaMenu({ onClose }: { onClose: () => void }) {
                   {child.items.map((item, itemIndex) => (
                     <li
                       key={itemIndex}
-                      className="group relative flex cursor-pointer items-center justify-between text-sm text-gray-600 hover:text-orange-500"
+                      className="group relative flex cursor-pointer items-center justify-between text-sm text-muted-foreground hover:text-chart-2"
                       onMouseEnter={() =>
                         setActiveSubMenu(item.submenu ? item : null)
                       }
@@ -106,13 +106,13 @@ export default function MegaMenu({ onClose }: { onClose: () => void }) {
                       {/* Submenu Level 3 - căn left-full để đẩy sang phải */}
                       {activeSubmenu?.name === item.name && item.submenu && (
                         <div
-                          className="absolute top-0 left-full z-50 w-56 rounded-md border border-gray-100 bg-white py-2 shadow-xl"
+                          className="absolute top-0 left-full z-50 w-56 rounded-md border bg-background py-2 shadow-xl"
                           onMouseLeave={() => setActiveSubMenu(null)}
                         >
                           {item.submenu.map((sub, i) => (
                             <div
                               key={i}
-                              className="flex cursor-pointer items-center gap-2 px-4 py-2 text-xs font-normal text-gray-600 hover:bg-gray-50 hover:text-orange-500"
+                              className="flex cursor-pointer items-center gap-2 px-4 py-2 text-xs font-normal text-muted-foreground hover:text-chart-2"
                             >
                               <ChevronRight
                                 size={10}

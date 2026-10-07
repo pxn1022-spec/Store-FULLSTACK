@@ -47,7 +47,7 @@ export default function RootLayout({
           <Header />
 
           <TooltipProvider>
-            <main className="mx-auto max-w-full bg-gray-200">
+            <main className="mx-auto max-w-full bg-secondary">
               <ScrollToTop />
               {children}
             </main>

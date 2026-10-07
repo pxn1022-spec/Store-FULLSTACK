@@ -19,13 +19,13 @@ export default function ProductsCard({
   discount_percent,
 }: ProductsDrop) {
   return (
-    <div className="flex flex-col justify-between rounded-lg border border-gray-100 bg-white p-3 shadow-sm transition-shadow duration-300 hover:shadow-md">
+    <div className="flex flex-col justify-between rounded-lg border border-ring bg-background p-3 shadow-sm transition-shadow duration-300 hover:shadow-md">
       {/* Khung chứa ảnh & badge giảm giá */}
-      <div className="relative mb-4 aspect-square h-60 w-full cursor-pointer overflow-hidden rounded-xl bg-white">
+      <div className="relative mb-4 aspect-square h-60 w-full cursor-pointer overflow-hidden rounded-xl bg-background">
         {/* Badge giảm giá (chỉ hiện khi có discount) */}
 
         {discount_percent > 0 && (
-          <div className="absolute top-1 left-1 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-[#FF4D4F] p-5 text-[11px] font-bold text-white shadow-sm">
+          <div className="absolute top-1 left-1 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-red-500 p-5 text-[11px] font-bold text-white shadow-sm">
             -{discount_percent}%
           </div>
         )}
@@ -39,7 +39,7 @@ export default function ProductsCard({
             src={image_url}
             alt={product_name}
             fill
-            className="object-contain object-center"
+            className="object-contain transition-transform duration-300 hover:scale-110"
             sizes="240px"
           />
         </Link>
@@ -48,7 +48,7 @@ export default function ProductsCard({
       {/* Nội dung thông tin sản phẩm */}
       <div className="flex min-h-20 flex-col justify-between gap-2 px-1 text-center">
         {/* Tên sản phẩm */}
-        <h3 className="line-clamp-2 min-h-12 cursor-pointer text-base leading-snug font-bold text-gray-900">
+        <h3 className="line-clamp-2 min-h-12 cursor-pointer text-base leading-snug font-bold text-foreground">
           {product_name}
         </h3>
 
@@ -64,7 +64,7 @@ export default function ProductsCard({
           </span>
 
           {/* Giá bán */}
-          <div className="text-lg font-bold text-primary sm:text-2xl">
+          <div className="text-lg font-bold text-primary text-red-500 sm:text-2xl">
             {Number(sale_price).toLocaleString("vi-VN")}đ
           </div>
         </div>

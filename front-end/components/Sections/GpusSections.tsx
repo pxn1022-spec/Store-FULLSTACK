@@ -28,7 +28,7 @@ export default function GpuSections() {
     }
   }
   return (
-    <div className="group relative h-auto w-full overflow-hidden rounded-2xl bg-cover bg-center bg-no-repeat p-1 sm:px-4">
+    <div className="group relative h-auto w-full overflow-hidden border border-t-0 bg-cover bg-center bg-no-repeat p-1 sm:px-4">
       {/* Nút trái */}
       <Button
         onClick={() => scroll("left")}

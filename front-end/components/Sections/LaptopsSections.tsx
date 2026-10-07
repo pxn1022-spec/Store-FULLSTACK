@@ -31,7 +31,7 @@ export default function LaptopsSections() {
   }
 
   return (
-    <div className="w-full bg-gray-200 py-4">
+    <div className="w-full bg-secondary py-4">
       {/* Khung chứa giới hạn chiều rộng */}
       <div className="mx-auto min-h-125 max-w-360">
         <div className="mb-4 transition-transform duration-500 ease-out hover:scale-105">
@@ -47,7 +47,7 @@ export default function LaptopsSections() {
         </div>
 
         {/* Khung chứa ảnh nền */}
-        <div className="group relative h-auto w-full overflow-hidden rounded-2xl bg-cover bg-center bg-no-repeat p-1 sm:px-4 sm:py-2">
+        <div className="group rounded-1xl relative h-auto w-full overflow-hidden border-1 bg-cover bg-center bg-no-repeat p-1 sm:px-4 sm:py-2">
           {/* Nút trái */}
           <Button
             onClick={() => scroll("left")}
@@ -67,7 +67,7 @@ export default function LaptopsSections() {
           </Button>
 
           {/* Tiêu đề */}
-          <div className="w-full">
+          <div className="w-full border-b-2 border-ring">
             <div className="flex w-full items-center justify-between">
               <span className="cursor-pointer p-2 text-2xl font-extrabold text-[#FFC01D] hover:text-[#84D4C7] sm:text-4xl">
                 LAPTOP
@@ -75,15 +75,12 @@ export default function LaptopsSections() {
 
               <Link
                 href={`/products/1`}
-                className="flex cursor-pointer items-center gap-1 whitespace-nowrap text-primary hover:text-black"
+                className="flex cursor-pointer items-center gap-1 whitespace-nowrap text-red-500 hover:text-[#FFC01D]"
               >
                 Xem tất cả
                 <ChevronRight size={20} />
               </Link>
             </div>
-
-            {/* Đường gạch */}
-            <div className="mt-1 h-px w-full bg-white"></div>
           </div>
 
           {/* Danh sách sản phẩm dạng Grid hỗ trợ cuộn ngang */}

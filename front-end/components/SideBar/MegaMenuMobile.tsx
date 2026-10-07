@@ -25,21 +25,16 @@ export default function MegaMenuMobile({ onClose }: { onClose: () => void }) {
   const [activeItemName, setActiveItemName] = useState<string | null>(null)
 
   return (
-    <div className="bg-white sm:hidden">
+    <div className="bg-sidebar text-muted-foreground sm:hidden">
       {/* Nút mở menu */}
       <div
         onClick={() => setOpenMenu(!menuOpen)}
         className={`flex cursor-pointer items-center gap-2 p-4 transition-colors duration-300 ${
-          menuOpen ? "bg-gray-200" : "hover:bg-gray-100"
+          menuOpen ? "bg-sidebar" : "hover:bg-chart-2"
         }`}
       >
-        <SquareMenu
-          size={35}
-          className="cursor-pointer text-gray-500 hover:text-red-500"
-        />
-        <span className="font-serif text-lg text-gray-500">
-          Danh Mục Sản Phẩm
-        </span>
+        <SquareMenu size={35} className="cursor-pointer hover:text-red-500" />
+        <h1 className="font-serif text-lg">Danh Mục Sssản Phẩm</h1>
         <ChevronDown
           className={`mr-2 ml-auto transition-transform duration-200 ${
             menuOpen ? "-rotate-180 text-orange-500" : ""

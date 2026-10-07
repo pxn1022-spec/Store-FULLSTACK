@@ -20,7 +20,7 @@ export default function BaGachMoBile() {
   }, [open])
 
   return (
-    <div className="border-r-1 border-gray-500 pr-1 sm:hidden">
+    <div className="border-r border-gray-500 pr-1 sm:hidden">
       {/* Nút mở Sidebar Drawer */}
       <SquareMenu
         size={40}
@@ -52,7 +52,6 @@ export default function BaGachMoBile() {
         {/* Khối hiển thị MegaMenuMobile khi menuOpen = true */}
         <MegaMenuMobile onClose={() => setOpen(false)} />
       </div>
-      {/* onClose={() => setOpen(false) */}
     </div>
   )
 }

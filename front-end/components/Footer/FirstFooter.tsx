@@ -9,32 +9,12 @@ interface FeatureCardProps {
 }
 
 function FeatureCard({ title, iconSrc }: FeatureCardProps) {
-  // Ref lưu instance DotLottie
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const dotLottieRef = useRef<any>(null)
-
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const dotLottieRefCallback = (dotLottie: any) => {
-    dotLottieRef.current = dotLottie
-  }
-
-  const handleMouseEnter = () => {
-    if (dotLottieRef.current) {
-      dotLottieRef.current.setFrame(0)
-      dotLottieRef.current.play()
-    }
-  }
-
   return (
-    <div
-      onMouseEnter={handleMouseEnter}
-      className="flex h-16 w-[80vw] shrink-0 cursor-pointer snap-center flex-col items-center justify-center rounded-full bg-white px-6 text-center shadow-sm transition-shadow duration-200 hover:shadow-md sm:w-80 md:h-40 md:w-full md:rounded-4xl md:p-2 md:pb-5"
-    >
+    <div className="flex h-16 w-[80vw] shrink-0 cursor-pointer snap-center flex-col items-center justify-center rounded-full border-1 bg-background px-6 text-center shadow-sm transition-shadow duration-200 hover:shadow-md sm:w-80 md:h-40 md:w-full md:rounded-4xl md:p-2 md:pb-5">
       <DotLottieReact
         src={iconSrc}
-        dotLottieRefCallback={dotLottieRefCallback}
-        autoplay={false}
-        loop={false}
+        autoplay
+        loop
         className="hidden h-36 w-36 md:block"
       />
 
@@ -54,8 +34,7 @@ export default function FirstFooter() {
     },
     {
       title: "TƯ VẤN CHUYÊN SÂU",
-      iconSrc:
-        "https://lottie.host/f87800df-42c1-49eb-bf76-6087b1874097/xixLK8NzGo.lottie",
+      iconSrc: "/headphone_animation.lottie",
     },
     {
       title: "BẢO HÀNH SIÊU TỐC",
@@ -129,14 +108,14 @@ export default function FirstFooter() {
     <div className="mx-auto max-w-360">
       {/* Header */}
       <div className="flex flex-col items-center justify-center gap-4 pb-8 text-center sm:gap-8 lg:flex-row">
-        <span className="text-2xl font-extrabold text-gray-500 sm:text-4xl">
+        <span className="text-2xl font-extrabold text-muted-foreground sm:text-4xl">
           Vì sao nên chọn chúng tôi?
         </span>
 
         <div className="flex w-full justify-center sm:w-auto">
           <a
             href="#"
-            className="inline-block rounded-full border bg-red-500 px-6 py-3 text-lg font-bold whitespace-nowrap text-white transition duration-300 hover:shadow-2xl sm:text-2xl"
+            className="inline-block rounded-full border bg-red-500 px-6 py-3 text-lg font-bold whitespace-nowrap text-white transition duration-300 hover:shadow-xl sm:text-2xl"
           >
             Hotline: 1900 1234
           </a>
@@ -148,7 +127,7 @@ export default function FirstFooter() {
         <div
           ref={scrollRef}
           onScroll={handleScroll}
-          className="flex snap-x snap-mandatory scrollbar-none gap-6 overflow-x-auto px-4 py-2 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible"
+          className="flex snap-x snap-mandatory scrollbar-none gap-6 overflow-x-auto bg-secondary px-4 py-2 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible"
         >
           {items.map((item, index) => (
             <FeatureCard

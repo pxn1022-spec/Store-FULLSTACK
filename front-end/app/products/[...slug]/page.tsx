@@ -9,7 +9,22 @@ import ProductsCard from "@/components/Card/ProductsCard"
 import { Mega, Products } from "@/types/categories.type"
 import { useRouter } from "next/navigation"
 import ProductsPagination from "@/components/ui/products-pagination"
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 
+const itemsSelect = [
+  { label: "Mặc định", value: "default" },
+  { label: "Cũ nhất", value: "oldest" },
+  { label: "Mới nhất", value: "newest" },
+  { label: "Theo giá: thấp nhất", value: "price_asc" },
+  { label: "Theo giá: cao nhất", value: "price_desc" },
+]
 const API_URL = process.env.NEXT_PUBLIC_API_URL as string
 
 const fetcher = (url: string) => axios.get(url).then((res) => res.data)
@@ -32,10 +47,9 @@ export default function ProductPage({
 
   const [sort, setSort] = useState("default")
   const currentPage = page ? parseInt(page) : 1
-  console.log("currentPage", currentPage)
   const itemsPerPage = 12
 
-  // =========================9
+  // =========================
 
   // SORT QUERY
   // =========================
@@ -121,21 +135,24 @@ export default function ProductPage({
 
           {/* SORT */}
 
-          <select
-            value={sort}
-            onChange={(e) => handleSortChange(e.target.value)}
-            className="h-12 w-48 cursor-pointer rounded-lg border border-gray-300 bg-white px-4 text-base text-gray-800 outline-none focus:border-[#FF5252]"
-          >
-            <option value="default">Mặc định</option>
-
-            <option value="oldest">Cũ nhất</option>
-
-            <option value="newest">Mới nhất</option>
-
-            <option value="price_asc">Theo giá: thấp nhất</option>
-
-            <option value="price_desc">Theo giá: cao nhất</option>
-          </select>
+          <Select items={itemsSelect} defaultValue="default">
+            <SelectTrigger className="w-full max-w-48">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                {itemsSelect.map((item) => (
+                  <SelectItem
+                    key={item.value}
+                    value={item.value}
+                    onClick={() => handleSortChange(item.value)}
+                  >
+                    {item.label}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
         </div>
 
         {/* =========================
