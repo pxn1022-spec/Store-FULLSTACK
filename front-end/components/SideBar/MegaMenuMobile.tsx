@@ -1,4 +1,5 @@
 "use client"
+
 import { useState } from "react"
 import megaMenuData from "@/components/data/megaMenuData"
 import {
@@ -18,201 +19,229 @@ import Link from "next/link"
 
 export default function MegaMenuMobile({ onClose }: { onClose: () => void }) {
   const [menuOpen, setOpenMenu] = useState(false)
-  // Lưu ID của Category và Submenu để toggle dễ dàng
   const [activeCategoryId, setActiveCategoryId] = useState<
     string | number | null
   >(null)
   const [activeItemName, setActiveItemName] = useState<string | null>(null)
 
   return (
-    <div className="bg-sidebar text-muted-foreground sm:hidden">
-      {/* Nút mở menu */}
+    <div className="flex w-full flex-col text-foreground">
+      {/* 1. Nút toggler Danh Mục Sản Phẩm */}
       <div
         onClick={() => setOpenMenu(!menuOpen)}
-        className={`flex cursor-pointer items-center gap-2 p-4 transition-colors duration-300 ${
-          menuOpen ? "bg-sidebar" : "hover:bg-chart-2"
-        }`}
+        className="flex cursor-pointer items-center justify-between border-t border-b border-border bg-accent/50 px-4 py-3 transition-colors hover:bg-chart-1"
       >
-        <SquareMenu size={35} className="cursor-pointer hover:text-red-500" />
-        <h1 className="font-serif text-lg">Danh Mục Sssản Phẩm</h1>
+        <div className="flex items-center gap-3">
+          <SquareMenu size={20} className="text-primary" />
+          <span className="text-lg font-semibold">Danh Mục Sản Phẩm</span>
+        </div>
         <ChevronDown
-          className={`mr-2 ml-auto transition-transform duration-200 ${
-            menuOpen ? "-rotate-180 text-orange-500" : ""
+          size={18}
+          className={`text-muted-foreground transition-transform duration-200 ${
+            menuOpen ? "rotate-180 text-primary" : ""
           }`}
         />
       </div>
 
-      {/* Danh sách category */}
+      {/* 2. Danh sách Danh Mục (Level 1, 2, 3) */}
       {menuOpen && (
-        <div>
-          {megaMenuData.map((category) => (
-            <div
-              key={category.id}
-              className="border-b border-gray-300 hover:bg-gray-100"
-            >
-              {/* Category Header */}
+        <div className="border-b border-border">
+          {megaMenuData.map((category) => {
+            const isCategoryActive = activeCategoryId === category.id
+
+            return (
               <div
-                onClick={() =>
-                  setActiveCategoryId(
-                    activeCategoryId === category.id ? null : category.id
-                  )
-                }
-                className="flex w-full cursor-pointer items-center justify-between p-4"
+                key={category.id}
+                className="border-b border-border/50 last:border-none"
               >
-                <div className="flex items-center gap-2">
-                  <Image
-                    src={category.icon}
-                    alt={category.name}
-                    width={20}
-                    height={20}
-                    className="h-5 w-5"
+                {/* Category Header (Cấp 1) */}
+                <div
+                  onClick={() =>
+                    setActiveCategoryId(isCategoryActive ? null : category.id)
+                  }
+                  className="flex w-full cursor-pointer items-center justify-between px-4 py-3 text-sm font-medium hover:bg-accent/60"
+                >
+                  <div className="flex items-center gap-3">
+                    <Image
+                      src={category.icon}
+                      alt={category.name}
+                      width={18}
+                      height={18}
+                      className="h-4 w-4 object-contain dark:brightness-0 dark:invert"
+                    />
+                    <span>{category.name}</span>
+                  </div>
+
+                  <ChevronDown
+                    size={16}
+                    className={`text-muted-foreground transition-transform duration-200 ${
+                      isCategoryActive ? "rotate-180 text-primary" : ""
+                    }`}
                   />
-                  <span>{category.name}</span>
                 </div>
 
-                <ChevronDown
-                  className={`transition-transform duration-200 ${
-                    activeCategoryId === category.id ? "-rotate-180" : ""
-                  }`}
-                />
-              </div>
+                {/* Children / Nhóm sản phẩm (Cấp 2) */}
+                {isCategoryActive && (
+                  <div className="bg-muted/40 py-1">
+                    {category.children.map((child, index) => (
+                      <div key={index} className="py-1">
+                        {/* Title nhóm */}
+                        <Link
+                          href={`/products/${child.id}`}
+                          className="block px-6 py-2 text-xs font-bold tracking-wider text-primary uppercase hover:underline"
+                          onClick={onClose}
+                        >
+                          {child.title}
+                        </Link>
 
-              {/* Children */}
-              {activeCategoryId === category.id && (
-                <div className="bg-gray-50">
-                  {category.children.map((child, index) => (
-                    <div
-                      key={index}
-                      className="border-t border-transparent [background-image:linear-gradient(to_right,#ffffff,#ffffff),linear-gradient(to_right,rgb(255,0,0),rgb(255,127,0),rgb(255,255,0),rgb(0,255,0),rgb(0,0,255),rgb(75,0,130),rgb(148,0,211))] [background-clip:padding-box,_border-box] bg-origin-border"
-                    >
-                      <Link
-                        href={`/products/${child.id}`}
-                        className="px-6 py-3 font-semibold text-orange-500"
-                        onClick={onClose}
-                      >
-                        {child.title}
-                      </Link>
+                        {/* Items trong nhóm */}
+                        {child.items.map((item, i) => {
+                          const isSubmenuOpen = activeItemName === item.name
 
-                      {child.items.map((item, i) => (
-                        <div key={i}>
-                          {/* Item */}
-                          <div className="flex w-full cursor-pointer items-center justify-between px-8 py-2 text-gray-500 hover:bg-orange-500 hover:text-white">
-                            <div className="flex items-center gap-2">
-                              <Play size={7} fill="#e53935" color="#e53935" />
-                              {item.submenu ? (
-                                // TH1: Có submenu -> Không cho click chuyển trang, chỉ làm tiêu đề hover
-                                <span className="select-none">{item.name}</span>
-                              ) : (
-                                // TH2: Không có submenu -> Cho click chuyển trang & đóng menu bình thường
-                                <Link
-                                  href={`/products/${child.id}/${item.series}`}
-                                  onClick={onClose}
-                                >
-                                  {item.name}
-                                </Link>
+                          return (
+                            <div key={i}>
+                              <div
+                                className="flex w-full cursor-pointer items-center justify-between px-8 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
+                                onClick={() => {
+                                  if (item.submenu) {
+                                    setActiveItemName(
+                                      isSubmenuOpen ? null : item.name
+                                    )
+                                  }
+                                }}
+                              >
+                                <div className="flex items-center gap-2">
+                                  <Play
+                                    size={6}
+                                    className="shrink-0 fill-primary text-primary"
+                                  />
+                                  {item.submenu ? (
+                                    <span className="font-medium select-none">
+                                      {item.name}
+                                    </span>
+                                  ) : (
+                                    <Link
+                                      href={`/products/${child.id}/${item.series}`}
+                                      className="block w-full"
+                                      onClick={onClose}
+                                    >
+                                      {item.name}
+                                    </Link>
+                                  )}
+                                </div>
+
+                                {item.submenu && (
+                                  <ChevronDown
+                                    size={14}
+                                    className={`transition-transform duration-200 ${
+                                      isSubmenuOpen ? "rotate-180" : ""
+                                    }`}
+                                  />
+                                )}
+                              </div>
+
+                              {/* Submenu Level 3 */}
+                              {isSubmenuOpen && item.submenu && (
+                                <div className="bg-background/80 py-1 pr-4 pl-12">
+                                  {item.submenu.map((sub, j) => (
+                                    <Link
+                                      key={j}
+                                      href={`/products/${child.id}/${sub.series}`}
+                                      onClick={onClose}
+                                      className="flex items-center gap-2 py-1.5 text-xs text-muted-foreground hover:text-primary"
+                                    >
+                                      <Play
+                                        size={5}
+                                        className="shrink-0 fill-muted-foreground"
+                                      />
+                                      <span>{sub.name}</span>
+                                    </Link>
+                                  ))}
+                                </div>
                               )}
                             </div>
-                            {item.submenu && (
-                              <ChevronDown
-                                className={`transition-transform duration-200 ${
-                                  activeItemName === item.name
-                                    ? "rotate-180"
-                                    : ""
-                                }`}
-                                size={16}
-                              />
-                            )}
-                          </div>
-
-                          {/* Submenu Level 3 */}
-                          {activeItemName === item.name && item.submenu && (
-                            <div className="bg-white">
-                              {item.submenu.map((sub, j) => (
-                                <div
-                                  key={j}
-                                  className="flex cursor-pointer items-center gap-2 px-12 py-2 hover:bg-gray-100"
-                                >
-                                  <Play
-                                    size={7}
-                                    fill="#e53935"
-                                    color="#e53935"
-                                  />
-                                  <Link
-                                    href={`/products/${child.id}/${sub.series}`}
-                                  >
-                                    {sub.name}
-                                  </Link>
-                                </div>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          ))}
+                          )
+                        })}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )
+          })}
         </div>
       )}
 
-      {/* Khuyến Mãi / Khác */}
-      <div className="flex w-full flex-col gap-3 text-lg text-gray-500">
+      {/* 3. Các liên kết Phụ (Khuyến mãi, Hướng dẫn,...) */}
+      <div className="flex flex-col border-b border-border py-2 text-sm text-muted-foreground">
         <a
           href="#"
-          className="flex items-center gap-2 py-1 pl-4 hover:bg-gray-100"
+          className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-chart-1 hover:text-foreground"
         >
-          <TicketPercent size={35} />
-          <span>KHUYẾN MÃI</span>
+          <TicketPercent size={20} className="text-primary" />
+          <p>KHUYẾN MÃI</p>
         </a>
 
         <a
           href="#"
-          className="flex items-center gap-2 py-1 pl-4 hover:bg-gray-100"
+          className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-chart-1 hover:text-foreground"
         >
-          <Info size={35} />
-          <span>THÔNG TIN CÔNG NGHỆ</span>
+          <Info size={20} className="text-primary" />
+          <p>THÔNG TIN CÔNG NGHỆ</p>
         </a>
 
         <a
           href="#"
-          className="flex items-center gap-2 py-1 pl-4 hover:bg-gray-100"
+          className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-chart-1 hover:text-foreground"
         >
-          <HandCoins size={35} />
-          <span>HƯỚNG DẪN THANH TOÁN</span>
+          <HandCoins size={20} className="text-primary" />
+          <p>HƯỚNG DẪN THANH TOÁN</p>
         </a>
 
         <a
           href="#"
-          className="flex items-center gap-2 py-1 pl-4 hover:bg-gray-100"
+          className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-chart-1 hover:text-foreground"
         >
-          <Tag size={35} />
-          <span>HÀNG THANH LÝ</span>
+          <Tag size={20} className="text-primary" />
+          <p>HÀNG THANH LÝ</p>
         </a>
       </div>
 
-      {/* Giỏ hàng */}
-      <div className="mt-2 flex cursor-pointer items-center hover:bg-gray-200">
-        <Cart />
-        <h1 className="ml-1 text-lg text-orange-500">Giỏ hàng / 0đ</h1>
-        <ChevronDown className="mr-6 ml-auto transition-transform duration-200" />
-      </div>
-
-      {/* Liên hệ, Giờ làm việc */}
-      <div className="mt-5 flex w-full max-w-xl rounded-full bg-gray-100">
-        <div className="flex flex-1 items-center gap-3 px-6 py-5">
-          <div className="flex h-11 w-11 items-center justify-center rounded-full border-4 border-orange-500">
-            <Clock3 size={22} className="text-orange-500" />
-          </div>
-          <span className="font-semibold text-gray-600">08:00 - 21:30</span>
+      {/* 4. Giỏ hàng */}
+      <div className="flex cursor-pointer items-center justify-between border-b border-border px-4 py-3 hover:bg-chart-1">
+        <div className="flex items-center gap-2">
+          <Cart />
+          <span className="text-sm font-semibold text-primary">
+            Giỏ hàng / 0đ
+          </span>
         </div>
+        <ChevronDown size={16} className="text-muted-foreground" />
+      </div>
 
-        <div className="w-[2px] bg-white"></div>
+      {/* 5. Liên hệ & Giờ làm việc */}
+      <div className="p-4">
+        <div className="flex flex-col gap-3 rounded-lg border border-border bg-muted/30 p-3 text-xs text-muted-foreground">
+          <div className="flex items-center gap-3">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-primary/40 bg-background">
+              <Clock3 size={16} className="text-primary" />
+            </div>
+            <div>
+              <p className="font-medium text-foreground">Giờ làm việc</p>
+              <p>08:00 - 21:30</p>
+            </div>
+          </div>
 
-        <div className="flex flex-1 items-center justify-center gap-3 px-6 py-5">
-          <PhoneCall size={30} className="text-orange-500" />
-          <span className="font-semibold text-gray-600">999.999.999</span>
+          <div className="h-[1px] w-full bg-border" />
+
+          <div className="flex items-center gap-3">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-primary/40 bg-background">
+              <PhoneCall size={16} className="text-primary" />
+            </div>
+            <div>
+              <p className="font-medium text-foreground">Hotline hỗ trợ</p>
+              <p className="font-bold text-primary">999.999.999</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>

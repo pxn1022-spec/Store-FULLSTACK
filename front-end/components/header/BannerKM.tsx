@@ -2,7 +2,7 @@ import Image from "next/image"
 export default function BannerKM() {
   return (
     <>
-      <div className="mx-auto w-full bg-background">
+      <div className="w-full">
         <Image
           src="https://nvs.tn-cdn.net/2026/06/Khuyen-mai-PC-07-2026-5.webp"
           alt="Banner KM"

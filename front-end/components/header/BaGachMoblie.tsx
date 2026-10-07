@@ -1,57 +1,52 @@
 "use client"
-import { useState, useEffect } from "react"
-import { SquareMenu, X, CircleUserRound } from "lucide-react"
+import { useState } from "react"
+import { SquareMenu, LogIn } from "lucide-react"
 import MegaMenuMobile from "@/components/SideBar/MegaMenuMobile"
-
+import {
+  Sheet,
+  SheetContent,
+  SheetFooter,
+  SheetHeader,
+  SheetTrigger,
+  SheetTitle,
+} from "@/components/ui/sheet"
+import { usePathname } from "next/navigation"
+import { Button } from "@/components/ui/button"
+import Link from "next/link"
 export default function BaGachMoBile() {
   const [open, setOpen] = useState(false)
-
-  useEffect(() => {
-    if (open) {
-      document.body.style.overflow = "hidden" // Ẩn thanh cuộn trang chính
-    } else {
-      document.body.style.overflow = "unset" // Mở lại thanh cuộn trang chính
-    }
-
-    // Cleanup khi component bị unmount
-    return () => {
-      document.body.style.overflow = "unset"
-    }
-  }, [open])
+  const pathname = usePathname() // Lấy đường dẫn URL hiện tại
 
   return (
-    <div className="border-r border-gray-500 pr-1 sm:hidden">
-      {/* Nút mở Sidebar Drawer */}
-      <SquareMenu
-        size={40}
-        className="cursor-pointer text-gray-500 hover:text-red-500"
-        onClick={() => setOpen(true)}
-      />
-
-      {/*Mở hambugerMenu */}
-      <div
-        className={`fixed top-0 left-0 z-9999 h-screen w-screen overflow-y-auto bg-white shadow-xl transition-transform duration-300 ${
-          open ? "translate-x-0" : "-translate-x-full"
-        }`}
-      >
-        {/* Header */}
-        <div className="relative flex items-center border-b p-4 transition-colors duration-300 hover:bg-gray-300">
-          <a href="#" className="flex items-center gap-3">
-            <CircleUserRound size={40} className="text-gray-500" />
-            <span className="rounded-[2rem] bg-[linear-gradient(108deg,#f7434c,#ff6b1b)] px-3 py-2 font-serif text-2xl text-white">
-              Đăng nhập/Đăng ký
-            </span>
-          </a>
-
-          <X
-            className="absolute top-4 right-6 cursor-pointer text-gray-500 hover:text-gray-950"
-            onClick={() => setOpen(false)}
-          />
+    <Sheet key={pathname}>
+      <SheetTrigger className="sm:hidden">
+        <SquareMenu
+          size={40}
+          className="cursor-pointer text-gray-500 hover:text-red-500"
+        />
+      </SheetTrigger>
+      <SheetContent side="left">
+        <SheetHeader>
+          <SheetTitle className="text-4xl font-bold text-red-500">
+            PC Store
+          </SheetTitle>
+        </SheetHeader>
+        <div className="overflow-y-auto">
+          <MegaMenuMobile onClose={() => setOpen(false)} />
         </div>
-
-        {/* Khối hiển thị MegaMenuMobile khi menuOpen = true */}
-        <MegaMenuMobile onClose={() => setOpen(false)} />
-      </div>
-    </div>
+        <SheetFooter>
+          <Link href="/login">
+            <Button
+              type="submit"
+              className="w-full cursor-pointer gap-2 rounded-xl bg-gradient-to-r from-red-500 to-orange-500 font-medium text-white shadow-md transition-all hover:opacity-90 hover:shadow-lg active:scale-95"
+              size="sm"
+            >
+              <LogIn size={16} />
+              Đăng nhập
+            </Button>
+          </Link>
+        </SheetFooter>
+      </SheetContent>
+    </Sheet>
   )
 }
