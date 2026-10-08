@@ -115,7 +115,7 @@ export default function FirstFooter() {
         <div className="flex w-full justify-center sm:w-auto">
           <a
             href="#"
-            className="inline-block rounded-full border bg-red-500 px-6 py-3 text-lg font-bold whitespace-nowrap text-white transition duration-300 hover:shadow-xl sm:text-2xl"
+            className="inline-block rounded-full border bg-red-500 px-6 py-3 text-lg font-bold whitespace-nowrap text-white transition duration-300 hover:shadow-[0_10px_25px_rgba(236,72,153,0.35)] sm:text-2xl"
           >
             Hotline: 1900 1234
           </a>
