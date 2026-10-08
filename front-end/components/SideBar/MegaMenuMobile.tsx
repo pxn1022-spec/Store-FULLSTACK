@@ -173,7 +173,7 @@ export default function MegaMenuMobile({ onClose }: { onClose: () => void }) {
       )}
 
       {/* 3. Các liên kết Phụ (Khuyến mãi, Hướng dẫn,...) */}
-      <div className="flex flex-col border-b border-border py-2 text-sm text-muted-foreground">
+      <div className="flex flex-col border-b border-border py-2 text-lg text-muted-foreground">
         <a
           href="#"
           className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-chart-1 hover:text-foreground"

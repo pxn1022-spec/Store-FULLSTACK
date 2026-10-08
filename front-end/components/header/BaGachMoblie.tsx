@@ -38,7 +38,7 @@ export default function BaGachMoBile() {
           <Link href="/login">
             <Button
               type="submit"
-              className="w-full cursor-pointer gap-2 rounded-xl bg-gradient-to-r from-red-500 to-orange-500 font-medium text-white shadow-md transition-all hover:opacity-90 hover:shadow-lg active:scale-95"
+              className="h-10 w-full cursor-pointer gap-2 rounded-xl bg-gradient-to-r from-red-500 to-orange-500 font-medium text-white shadow-md transition-all hover:opacity-90 hover:shadow-lg active:scale-95"
               size="sm"
             >
               <LogIn size={16} />
