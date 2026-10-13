@@ -2,7 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 
 export function SkeletonProductCard() {
   return (
-    <div className="flex flex-col gap-3 rounded-xl border border-gray-100 bg-white p-3 shadow-sm">
+    <div className="flex h-full w-full flex-col gap-3 rounded-xl border border-gray-100 bg-white p-3 shadow-sm">
       {/* Khung ảnh sản phẩm */}
       <Skeleton className="h-40 w-full rounded-lg bg-gray-200" />
 
@@ -19,6 +19,10 @@ export function SkeletonProductCard() {
       <div className="mt-2 flex items-center justify-between">
         <Skeleton className="h-5 w-1/2 rounded bg-gray-200" />
         <Skeleton className="h-4 w-1/4 rounded bg-gray-200" />
+      </div>
+      <div className="mt-2 flex items-center justify-between">
+        <Skeleton className="h-5 w-1/4 rounded bg-gray-200" />
+        <Skeleton className="h-4 w-1/2 rounded bg-gray-200" />
       </div>
     </div>
   )

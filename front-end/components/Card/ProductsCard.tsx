@@ -2,6 +2,7 @@
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
+import { ConfettiButton } from "../velora/confetti"
 export interface ProductsDrop {
   id: number
   product_name: string
@@ -19,9 +20,9 @@ export default function ProductsCard({
   discount_percent,
 }: ProductsDrop) {
   return (
-    <div className="flex flex-col justify-between rounded-lg border border-ring bg-background p-3 shadow-sm transition-shadow duration-300 hover:shadow-md">
+    <div className="flex h-120 flex-col justify-between rounded-lg border border-ring bg-background p-3 shadow-sm transition-shadow duration-300 hover:shadow-md">
       {/* Khung chứa ảnh & badge giảm giá */}
-      <div className="relative mb-4 aspect-square h-60 w-full cursor-pointer overflow-hidden rounded-xl bg-background">
+      <div className="relative mb-4 aspect-square h-60 w-full cursor-pointer overflow-hidden rounded-lg bg-white">
         {/* Badge giảm giá (chỉ hiện khi có discount) */}
 
         {discount_percent > 0 && (
@@ -48,7 +49,7 @@ export default function ProductsCard({
       {/* Nội dung thông tin sản phẩm */}
       <div className="flex min-h-20 flex-col justify-between gap-2 px-1 text-center">
         {/* Tên sản phẩm */}
-        <h3 className="line-clamp-2 min-h-12 cursor-pointer text-base leading-snug font-bold text-foreground">
+        <h3 className="line-clamp-2 min-h-12 cursor-pointer text-base leading-snug font-bold text-muted-foreground">
           {product_name}
         </h3>
 
@@ -68,7 +69,9 @@ export default function ProductsCard({
             {Number(sale_price).toLocaleString("vi-VN")}đ
           </div>
         </div>
-        <Button variant="destructive">LIÊN HỆ</Button>
+        <ConfettiButton className="bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40">
+          Thêm vào giỏ hàng 🎉
+        </ConfettiButton>
       </div>
     </div>
   )

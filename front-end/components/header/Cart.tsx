@@ -12,7 +12,7 @@ function Cart() {
       <ShoppingCart
         size={36}
         strokeWidth={1.8}
-        className="text-sidebar-foreground transition-colors group-hover:text-red-500"
+        className="text-sidebar-foreground transition-colors duration-400 group-hover:text-red-500"
       />
 
       {/* Text */}

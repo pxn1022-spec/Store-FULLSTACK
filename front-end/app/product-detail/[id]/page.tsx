@@ -26,7 +26,7 @@ export default function ProductDetailPage({
   const [quantity, setQuantity] = useState(1)
 
   return (
-    <div className="min-h-screen w-full bg-[#f1f4f5] px-5 py-5">
+    <div className="min-h-screen w-full bg-secondary px-5 py-5">
       <div className="mx-auto max-w-360 space-y-4">
         {/* Nút quay lại */}
         <Link
@@ -37,7 +37,7 @@ export default function ProductDetailPage({
         </Link>
 
         {/* Khối chính: Ảnh + Thông tin cơ bản */}
-        <div className="mt-3 grid grid-cols-1 gap-8 rounded-2xl bg-white p-6 shadow-sm md:grid-cols-2 md:p-8">
+        <div className="mt-3 grid grid-cols-1 gap-8 rounded-2xl bg-secondary p-6 shadow-sm md:grid-cols-2 md:p-8">
           {/* Cột 1: Hình ảnh */}
           <div className="group relative flex items-center justify-center overflow-hidden rounded-xl border border-gray-100 bg-white p-4">
             {/* Hình ảnh sản phẩm */}
@@ -93,8 +93,8 @@ export default function ProductDetailPage({
               </div>
 
               {/* Khối Giá tiền */}
-              <div className="mt-4 flex items-baseline gap-4 rounded-xl bg-gray-50 p-4">
-                <span className="text-xl font-extrabold text-[#FF5252] sm:text-3xl">
+              <div className="mt-4 flex items-baseline gap-4 rounded-xl border-1 bg-secondary p-4">
+                <span className="text-xl font-extrabold text-red-500 sm:text-3xl">
                   {Number(data?.sale_price || 0).toLocaleString("vi-VN")} đ
                 </span>
                 {data?.discount_percent && data.discount_percent > 0 && (
@@ -108,31 +108,27 @@ export default function ProductDetailPage({
 
               {/* Mô tả ngắn */}
               {data?.short_description && (
-                <p className="mt-4 text-sm leading-relaxed text-gray-600">
+                <p className="mt-4 text-sm leading-relaxed text-gray-600 sm:text-lg">
                   {data?.short_description}
                 </p>
               )}
 
               {/* Chọn số lượng */}
               <div className="mt-6 flex items-center gap-4">
-                <span className="text-xl font-semibold text-gray-700">
+                <span className="text-xl font-semibold text-gray-600 sm:text-2xl">
                   Số lượng:
                 </span>
 
                 <ButtonGroup>
                   <Button
-                    variant="secondary"
                     size="lg"
                     onClick={() => setQuantity((prev) => Math.max(1, prev - 1))}
                   >
                     <MinusIcon />
                   </Button>
-                  <Button variant={"secondary"} size="lg">
-                    {quantity}
-                  </Button>
+                  <Button size="lg">{quantity}</Button>
 
                   <Button
-                    variant="secondary"
                     size="lg"
                     onClick={() =>
                       setQuantity((prev) =>
@@ -148,10 +144,10 @@ export default function ProductDetailPage({
 
             {/* Các nút hành động */}
             <div className="mt-8 flex gap-4">
-              <Button className="h-15 flex-1" variant={"custom"}>
+              <Button variant={"destructive"} className="h-15 flex-1">
                 Thêm vào giỏ hàng
               </Button>
-              <Button className="h-15 flex-1" variant={"custom"}>
+              <Button variant={"destructive"} className="h-15 flex-1">
                 Mua ngay
               </Button>
             </div>
@@ -159,7 +155,7 @@ export default function ProductDetailPage({
         </div>
 
         {/* Khối Thông số kỹ thuật (Specifications) */}
-        <div className="my-8 grid grid-cols-1 gap-6 lg:grid-cols-10">
+        <div className="my-8 grid grid-cols-1 gap-6 p-6 md:p-8 lg:grid-cols-10">
           {/* Khối bên trái: Mô tả sản phẩm (Chiếm 70% / 7 cols) */}
           <div className="rounded-2xl bg-white p-6 shadow-sm md:p-8 lg:col-span-7">
             <h3 className="mb-4 border-b border-gray-200 pb-2 text-xl font-bold text-[#455A64] uppercase">

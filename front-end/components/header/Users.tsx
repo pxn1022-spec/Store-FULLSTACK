@@ -9,7 +9,7 @@ function Users() {
       <CircleUserRound
         size={38}
         strokeWidth={1.5}
-        className="text-gray-500 transition-colors duration-200 group-hover:text-red-500"
+        className="text-sidebar-foreground transition-colors duration-400 group-hover:text-red-500"
       />
 
       <div className="hidden flex-col text-left leading-5 md:flex">

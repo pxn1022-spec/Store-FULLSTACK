@@ -17,6 +17,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { SkeletonProductCard } from "@/components/Loading/SkeletonCard"
+import { SparklesText } from "@/components/velora/sparkles-text"
 
 const itemsSelect = [
   { label: "Mặc định", value: "default" },
@@ -49,42 +51,24 @@ export default function ProductPage({
   const currentPage = page ? parseInt(page) : 1
   const itemsPerPage = 12
 
-  // =========================
+  // Tạo query string
+  const query = new URLSearchParams({
+    page: String(currentPage),
+    limit: String(itemsPerPage),
+  })
 
-  // SORT QUERY
-  // =========================
+  if (sort !== "default") {
+    query.set("sort", sort)
+  }
 
-  const sortQuery = sort === "default" ? "" : `&sort=${sort}`
+  // Tự xác định API theo URL
+  const endpoint = series ? `/categories/${id}/${series}` : `/categories/${id}`
 
-  // =========================
-  // CATEGORY API
-  // =========================
+  const apiUrl =
+    API_URL && id ? `${API_URL}${endpoint}?${query.toString()}` : null
 
-  const { data: listData, isLoading: listLoading } = useSWR<Mega>(
-    API_URL && id && !series
-      ? `${API_URL}/categories/${id}?page=${currentPage}&limit=${itemsPerPage}${sortQuery}`
-      : null,
-    fetcher
-  )
-
-  // =========================
-  // SERIES API
-  // =========================
-
-  const { data: detailData, isLoading: detailLoading } = useSWR<Mega>(
-    API_URL && id && series
-      ? `${API_URL}/categories/${id}/${series}?page=${currentPage}&limit=${itemsPerPage}${sortQuery}`
-      : null,
-    fetcher
-  )
-
-  // =========================
-  // DATA
-  // =========================
-
-  const data = series ? detailData : listData
-
-  const isLoading = series ? detailLoading : listLoading
+  // Chỉ cần một useSWR
+  const { data, isLoading, error } = useSWR<Mega>(apiUrl, fetcher)
 
   const productsList = data?.products || []
 
@@ -96,46 +80,23 @@ export default function ProductPage({
 
   const handleSortChange = (value: string) => {
     setSort(value)
-
-    router.push(`/products/${slug.join("/")}?page=1`)
-  }
-
-  // =========================
-  // LOADING
-  // =========================
-
-  if (isLoading) {
-    return (
-      <div className="mx-auto w-full bg-[#f1f4f5] px-5 py-10">
-        <div className="mx-auto max-w-360">
-          <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
-            {Array.from({ length: 8 }).map((_, index) => (
-              <div
-                key={index}
-                className="h-80 animate-pulse rounded-lg bg-gray-200"
-              />
-            ))}
-          </div>
-        </div>
-      </div>
-    )
   }
 
   return (
-    <div className="mx-auto w-full bg-[#f1f4f5] px-5 py-10">
+    <div className="mx-auto w-full bg-secondary px-5 py-10">
       <div className="mx-auto max-w-360">
         {/* =========================
             HEADER
         ========================= */}
 
         <div className="mb-6 flex items-center justify-between">
-          <h2 className="text-2xl font-bold text-[#455A64] sm:text-4xl">
+          <SparklesText className="cursor-pointer text-2xl font-extrabold text-[#FFC01D] hover:text-[#84D4C7] sm:text-4xl">
             Sản phẩm
-          </h2>
+          </SparklesText>
 
           {/* SORT */}
 
-          <Select items={itemsSelect} defaultValue="default">
+          <Select items={itemsSelect} value={sort} defaultValue="default">
             <SelectTrigger className="w-full max-w-48">
               <SelectValue />
             </SelectTrigger>
@@ -159,9 +120,15 @@ export default function ProductPage({
             PRODUCTS
         ========================= */}
 
-        <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
-          {productsList.map((item: Products) => {
-            return (
+        {isLoading ? (
+          <div className="grid h-auto grid-cols-2 gap-6 lg:grid-cols-4">
+            {Array.from({ length: 4 }).map((_, index) => (
+              <SkeletonProductCard key={index} />
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
+            {productsList.map((item: Products) => (
               <ProductsCard
                 key={item.id}
                 id={item.id}
@@ -171,9 +138,9 @@ export default function ProductPage({
                 sale_price={item.sale_price}
                 discount_percent={item.discount_percent}
               />
-            )
-          })}
-        </div>
+            ))}
+          </div>
+        )}
 
         {/* =========================
             PAGINATION

@@ -9,6 +9,7 @@ import SearchMobile from "./SearchMobile"
 import Users from "./Users"
 import BaGachMoBile from "./BaGachMoblie"
 import SearchBar from "./Search"
+import TogglerLightDark from "./ThemeToggler"
 
 export default function Header() {
   const [open, setOpen] = useState(false)
@@ -38,6 +39,7 @@ export default function Header() {
           <SearchBar />
           <Users />
           <Cart />
+          <TogglerLightDark />
         </div>
 
         <Navbar open={open} setOpen={setOpen} />

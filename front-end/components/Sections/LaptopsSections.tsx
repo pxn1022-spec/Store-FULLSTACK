@@ -9,6 +9,8 @@ import Image from "next/image"
 import { SkeletonCard } from "../Loading/SkeletonCard"
 import Link from "next/link"
 import { Mega } from "@/types/categories.type"
+import { MovingBorder } from "../velora/moving-border"
+import { SparklesText } from "../velora/sparkles-text"
 const API_URL = process.env.NEXT_PUBLIC_API_URL as string
 const fetcher = (url: string) => axios.get(url).then((res) => res.data)
 export default function LaptopsSections() {
@@ -68,17 +70,18 @@ export default function LaptopsSections() {
 
           {/* Tiêu đề */}
           <div className="w-full border-b-2 border-ring">
-            <div className="flex w-full items-center justify-between">
-              <span className="cursor-pointer p-2 text-2xl font-extrabold text-[#FFC01D] hover:text-[#84D4C7] sm:text-4xl">
-                LAPTOP
-              </span>
+            <div className="flex w-full items-center justify-between p-2">
+              <Link href={`/products/1`}>
+                <SparklesText className="cursor-pointer text-2xl font-extrabold text-[#FFC01D] hover:text-[#84D4C7] sm:text-4xl">
+                  LAPTOP
+                </SparklesText>
+              </Link>
 
-              <Link
-                href={`/products/1`}
-                className="flex cursor-pointer items-center gap-1 whitespace-nowrap text-red-500 hover:text-[#FFC01D]"
-              >
-                Xem tất cả
-                <ChevronRight size={20} />
+              <Link href={`/products/1`}>
+                <MovingBorder className="flex cursor-pointer items-center text-red-500 hover:text-[#FFC01D]">
+                  <p>Xem tất cả</p>
+                  <ChevronRight size={20} />
+                </MovingBorder>
               </Link>
             </div>
           </div>

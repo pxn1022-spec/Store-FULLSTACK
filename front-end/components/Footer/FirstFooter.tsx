@@ -2,6 +2,9 @@
 
 import { DotLottieReact } from "@lottiefiles/dotlottie-react"
 import { useEffect, useRef, useState } from "react"
+import { TextReveal } from "../velora/text-reveal"
+import { TextShimmer } from "../velora/text-shimmer"
+import SpotlightButton from "../velora/SpotlightButton"
 
 interface FeatureCardProps {
   title: string
@@ -108,17 +111,14 @@ export default function FirstFooter() {
     <div className="mx-auto max-w-360">
       {/* Header */}
       <div className="flex flex-col items-center justify-center gap-4 pb-8 text-center sm:gap-8 lg:flex-row">
-        <span className="text-2xl font-extrabold text-muted-foreground sm:text-4xl">
-          Vì sao nên chọn chúng tôi?
-        </span>
+        <TextShimmer className="p-2 text-center text-2xl font-semibold sm:text-4xl">
+          Vì sao nên chọn chúng tôi
+        </TextShimmer>
 
-        <div className="flex w-full justify-center sm:w-auto">
-          <a
-            href="#"
-            className="inline-block rounded-full border bg-red-500 px-6 py-3 text-lg font-bold whitespace-nowrap text-white transition duration-300 hover:shadow-[0_10px_25px_rgba(236,72,153,0.35)] sm:text-2xl"
-          >
+        <div className="flex w-auto justify-center">
+          <SpotlightButton style={{ fontSize: 20 }}>
             Hotline: 1900 1234
-          </a>
+          </SpotlightButton>
         </div>
       </div>
 

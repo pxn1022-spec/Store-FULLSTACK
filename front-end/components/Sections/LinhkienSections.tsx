@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { SkeletonCard } from "../Loading/SkeletonCard"
 import GpuSections from "./GpusSections"
 import { Mega } from "@/types/categories.type"
+import { SparklesText } from "../velora/sparkles-text"
 const API_URL = process.env.NEXT_PUBLIC_API_URL as string
 const fetcher = (url: string) => axios.get(url).then((res) => res.data)
 export default function LinhkienSections() {
@@ -68,13 +69,10 @@ export default function LinhkienSections() {
           {/* Tiêu đề */}
           <div className="w-full border-b-2 border-ring">
             {/* Tiêu đề + Xem tất cả */}
-            <div className="flex w-full items-center justify-between">
-              <a
-                href="#"
-                className="p-2 text-2xl font-extrabold text-[#FFC01D] hover:text-[#84D4C7] sm:text-4xl"
-              >
-                Linh Kiện Máy Tính
-              </a>
+            <div className="flex w-full items-center justify-between p-2">
+              <SparklesText className="cursor-pointer text-2xl font-extrabold text-[#FFC01D] hover:text-[#84D4C7] sm:text-4xl">
+                Linh kiện máy tính
+              </SparklesText>
             </div>
           </div>
 
