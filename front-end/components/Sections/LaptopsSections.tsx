@@ -53,7 +53,7 @@ export default function LaptopsSections() {
           {/* Nút trái */}
           <Button
             onClick={() => scroll("left")}
-            variant={"banner"}
+
             className="absolute top-1/2 left-0 z-20 h-12 w-12 -translate-x-6 -translate-y-1/2 cursor-pointer opacity-0 shadow transition-all duration-500 ease-in-out group-hover:translate-x-4 group-hover:opacity-100"
           >
             <ChevronLeft className="size-5 -translate-x-px" />
@@ -62,7 +62,7 @@ export default function LaptopsSections() {
           {/* Nút phải */}
           <Button
             onClick={() => scroll("right")}
-            variant={"banner"}
+
             className="absolute top-1/2 right-0 z-20 h-12 w-12 translate-x-6 -translate-y-1/2 cursor-pointer opacity-0 shadow transition-all duration-500 ease-in-out group-hover:-translate-x-4 group-hover:opacity-100"
           >
             <ChevronRight className="size-5 translate-x-px" />

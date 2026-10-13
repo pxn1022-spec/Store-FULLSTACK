@@ -97,7 +97,7 @@ export default function BannerPlus() {
           {/* Nút trái */}
           <Button
             onClick={prevImages}
-            variant={"banner"}
+
             className="absolute top-1/2 left-0 z-20 h-8 w-8 -translate-x-6 -translate-y-1/2 cursor-pointer opacity-0 shadow transition-all duration-500 ease-in-out group-hover:translate-x-2 group-hover:opacity-100"
           >
             <ChevronLeft className="size-5 -translate-x-px" />
@@ -106,7 +106,7 @@ export default function BannerPlus() {
           {/* Nút phải */}
           <Button
             onClick={nextImages}
-            variant={"banner"}
+
             className="absolute top-1/2 right-0 z-20 h-8 w-8 translate-x-6 -translate-y-1/2 cursor-pointer opacity-0 shadow transition-all duration-500 ease-in-out group-hover:-translate-x-2 group-hover:opacity-100"
           >
             <ChevronRight className="size-5 translate-x-px" />
@@ -149,7 +149,7 @@ export default function BannerPlus() {
           {/* Nút trái */}
           <Button
             onClick={prevImages}
-            variant={"banner"}
+
             className="absolute top-1/2 left-0 z-20 h-8 w-8 -translate-x-6 -translate-y-1/2 cursor-pointer opacity-0 shadow transition-all duration-500 ease-in-out group-hover:translate-x-2 group-hover:opacity-100"
           >
             <ChevronLeft className="size-5 -translate-x-px" />
@@ -158,7 +158,7 @@ export default function BannerPlus() {
           {/* Nút phải */}
           <Button
             onClick={nextImages}
-            variant={"banner"}
+
             className="absolute top-1/2 right-0 z-20 h-8 w-8 translate-x-6 -translate-y-1/2 cursor-pointer opacity-0 shadow transition-all duration-500 ease-in-out group-hover:-translate-x-2 group-hover:opacity-100"
           >
             <ChevronRight className="size-5 translate-x-px" />
