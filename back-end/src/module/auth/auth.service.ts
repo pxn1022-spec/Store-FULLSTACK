@@ -44,6 +44,7 @@ export class AuthService {
       httpOnly: true,
       secure: false, // localhost
       sameSite: 'lax',
+      path: '/',
       maxAge: expiresInMs,
     });
     const accessToken = await this.jwtService.signAsync(payload, {
@@ -125,6 +126,7 @@ export class AuthService {
       httpOnly: true,
       secure: false, // localhost
       sameSite: 'lax',
+      path: '/',
       maxAge: refreshExpiresInMs,
     });
     // =================================================
@@ -137,7 +139,7 @@ export class AuthService {
     };
 
     const accessToken = await this.jwtService.signAsync(payload, {
-      expiresIn: parseDurationToMs(accessExpire),
+      expiresIn: accessExpire as StringValue,
     });
 
     return {

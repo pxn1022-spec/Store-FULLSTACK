@@ -27,8 +27,8 @@ export class AuthController {
   }
   @Public()
   @Post('refresh')
-  refresh(@Req() req, @Res({ passthrough: true }) response: Response) {
-    const refreshToken = req.cookies.refresh_token;
+  refresh(@Req() req: Request, @Res({ passthrough: true }) response: Response) {
+    const refreshToken = req.cookies?.refresh_token;
 
     return this.authService.refresh(refreshToken, response);
   }
@@ -45,6 +45,7 @@ export class AuthController {
       httpOnly: true,
       secure: false,
       sameSite: 'lax',
+      path: '/',
     });
 
     return response.json({
