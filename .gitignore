@@ -1,0 +1,7 @@
+# AI agent local configuration
+.agents/
+agents/
+.playwright-mcp/
+
+# Skills CLI lock file
+/skills-lock.json
