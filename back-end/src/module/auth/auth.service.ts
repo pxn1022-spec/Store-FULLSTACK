@@ -41,7 +41,7 @@ export class AuthService {
 
     // Lưu token thật vào HttpOnly Cookie
     response.cookie('refresh_token', refreshToken, {
-      httpOnly: true,
+      httpOnly: true, // JavaScript không đọc được cookie
       secure: false, // localhost
       sameSite: 'lax',
       path: '/',

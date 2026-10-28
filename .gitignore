@@ -5,3 +5,5 @@ agents/
 
 # Skills CLI lock file
 /skills-lock.json
+
+/AGENTS.md

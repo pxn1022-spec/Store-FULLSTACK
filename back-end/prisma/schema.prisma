@@ -165,7 +165,7 @@ model users {
   email          String           @unique(map: "email") @db.VarChar(100)
   password       String           @db.VarChar(255)
   full_name      String           @db.VarChar(100)
-  phone          String?          @db.VarChar(20)
+  phone          String?          @unique(map: "unique_phone") @db.VarChar(20)
   gender         users_gender?    @default(Other)
   birthday       DateTime?        @db.Date
   status         users_status?    @default(ACTIVE)
