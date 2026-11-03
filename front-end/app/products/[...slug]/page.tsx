@@ -42,7 +42,6 @@ export default function ProductPage({
 }) {
   const { slug } = use(params)
   const { page } = use(searchParams)
-  const router = useRouter()
 
   const id = slug[0]
   const series = slug[1]

@@ -29,7 +29,7 @@ export default function MegaMenuMobile({ onClose }: { onClose: () => void }) {
       {/* 1. Nút toggler Danh Mục Sản Phẩm */}
       <div
         onClick={() => setOpenMenu(!menuOpen)}
-        className="flex cursor-pointer items-center justify-between border-t border-b border-border bg-accent/50 px-4 py-3 transition-colors hover:bg-chart-1"
+        className="flex cursor-pointer items-center justify-between border-t border-b border-border bg-accent/50 px-4 py-3 transition-colors hover:bg-ring/20"
       >
         <div className="flex items-center gap-3">
           <SquareMenu size={20} className="text-primary" />
@@ -176,7 +176,7 @@ export default function MegaMenuMobile({ onClose }: { onClose: () => void }) {
       <div className="flex flex-col border-b border-border py-2 text-lg text-muted-foreground">
         <a
           href="#"
-          className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-chart-1 hover:text-foreground"
+          className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-ring/20 hover:text-foreground"
         >
           <TicketPercent size={20} className="text-primary" />
           <p>KHUYẾN MÃI</p>
@@ -184,7 +184,7 @@ export default function MegaMenuMobile({ onClose }: { onClose: () => void }) {
 
         <a
           href="#"
-          className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-chart-1 hover:text-foreground"
+          className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-ring/20 hover:text-foreground"
         >
           <Info size={20} className="text-primary" />
           <p>THÔNG TIN CÔNG NGHỆ</p>
@@ -192,7 +192,7 @@ export default function MegaMenuMobile({ onClose }: { onClose: () => void }) {
 
         <a
           href="#"
-          className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-chart-1 hover:text-foreground"
+          className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-ring/20 hover:text-foreground"
         >
           <HandCoins size={20} className="text-primary" />
           <p>HƯỚNG DẪN THANH TOÁN</p>
@@ -200,7 +200,7 @@ export default function MegaMenuMobile({ onClose }: { onClose: () => void }) {
 
         <a
           href="#"
-          className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-chart-1 hover:text-foreground"
+          className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-ring/20 hover:text-foreground"
         >
           <Tag size={20} className="text-primary" />
           <p>HÀNG THANH LÝ</p>
@@ -208,11 +208,11 @@ export default function MegaMenuMobile({ onClose }: { onClose: () => void }) {
       </div>
 
       {/* 4. Giỏ hàng */}
-      <div className="flex cursor-pointer items-center justify-between border-b border-border px-4 py-3 hover:bg-chart-1">
+      <div className="flex cursor-pointer items-center justify-between border-b border-border px-2 py-3 hover:bg-ring/20">
         <div className="flex items-center gap-2">
           <Cart />
-          <span className="text-sm font-semibold text-primary">
-            Giỏ hàng / 0đ
+          <span className="text-sm font-semibold text-primary md:hidden">
+            Giỏ hàng
           </span>
         </div>
         <ChevronDown size={16} className="text-muted-foreground" />

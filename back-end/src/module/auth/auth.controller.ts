@@ -22,8 +22,9 @@ export class AuthController {
   }
   @Public()
   @Post('register')
-  create(@Body() userData: CreateUserDto) {
-    return this.userService.create(userData);
+  async create(@Body() userData: CreateUserDto) {
+    await this.userService.create(userData);
+    return { message: 'Đã đăng ký thành công' };
   }
   @Public()
   @Post('refresh')

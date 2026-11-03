@@ -8,8 +8,8 @@ import {
   ChevronDown,
 } from "lucide-react"
 import MegaMenu from "@/components/SideBar/MegaMenu"
-import { usePathname } from "next/navigation"
-import { useEffect, useState } from "react"
+
+import { useState } from "react"
 // import MegaMenu from "./MegaMenu.js"
 export default function Navbar() {
   const [open, setOpen] = useState(false)

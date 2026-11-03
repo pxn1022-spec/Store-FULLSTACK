@@ -42,7 +42,7 @@ export default function Header() {
           <TogglerLightDark />
         </div>
 
-        <Navbar open={open} setOpen={setOpen} />
+        <Navbar />
 
         <SearchMobile />
       </header>

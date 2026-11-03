@@ -111,35 +111,35 @@ export class AuthService {
     if (!user) {
       throw new UnauthorizedException('User không tồn tại');
     }
-    // 5. Revoke refresh token cũ (thu hồi)
-    await this.refreshTokenService.revoke(token.id);
 
-    // 6. Lưu refresh token mới vào DB
-    await this.refreshTokenService.create(
+    const payload = {
+      sub: user.id,
+      username: user.username,
+    };
+    const accessToken = await this.jwtService.signAsync(payload, {
+      expiresIn: accessExpire as StringValue,
+    });
+
+    const rotated = await this.refreshTokenService.rotate(
+      token.id,
       token.user_id,
+      refreshToken,
       newRefreshToken,
       newExpiresAt,
     );
 
-    // 7. Ghi refresh token mới vào Cookie
+    if (!rotated) {
+      throw new UnauthorizedException(
+        'Refresh token không hợp lệ hoặc đã được sử dụng',
+      );
+    }
+
     response.cookie('refresh_token', newRefreshToken, {
       httpOnly: true,
       secure: false, // localhost
       sameSite: 'lax',
       path: '/',
       maxAge: refreshExpiresInMs,
-    });
-    // =================================================
-    //  Tạo Access Token mới
-    // =================================================
-
-    const payload = {
-      sub: user.id,
-      username: user.username,
-    };
-
-    const accessToken = await this.jwtService.signAsync(payload, {
-      expiresIn: accessExpire as StringValue,
     });
 
     return {
