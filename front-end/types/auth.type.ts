@@ -21,3 +21,17 @@ export interface LoginState {
   message: string
   isSuccess?: boolean
 }
+
+export interface RegisterCredentials {
+  username: string
+  password: string
+  email: string
+  full_name?: string
+  phone: string
+  gender?: "Male" | "Female" | "Other"
+  birthday: string
+}
+
+export interface RegisterResponse {
+  message: string
+}

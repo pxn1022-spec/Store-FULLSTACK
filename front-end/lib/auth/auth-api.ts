@@ -3,6 +3,8 @@ import type {
   AuthResponse,
   LoginCredentials,
   LogoutResponse,
+  RegisterCredentials,
+  RegisterResponse,
 } from "@/types/auth.type"
 
 const baseURL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001"
@@ -35,20 +37,6 @@ export const refreshApi = async (): Promise<AuthResponse> => {
 export const logoutApi = async (): Promise<LogoutResponse> => {
   const response = await authClient.post<LogoutResponse>("/logout")
   return response.data
-}
-
-export interface RegisterCredentials {
-  username: string
-  password: string
-  email: string
-  full_name?: string
-  phone: string
-  gender?: "Male" | "Female" | "Other"
-  birthday: string
-}
-
-export interface RegisterResponse {
-  message: string
 }
 
 export const registerApi = async (
