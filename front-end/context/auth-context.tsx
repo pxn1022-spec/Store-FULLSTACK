@@ -14,8 +14,10 @@ import { logoutApi } from "@/lib/auth/auth-api"
 import {
   allowSessionRefresh,
   blockSessionRefresh,
+  readSessionHint,
   readLogoutPending,
   writeLogoutPending,
+  writeSessionHint,
 } from "@/lib/auth/logout-state"
 import {
   refreshAccessToken,
@@ -45,7 +47,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   // Đăng nhập thành công: Lưu token vào RAM và cập nhật user
   const login = useCallback((userData: AuthUser, accessToken: string) => {
     setLogoutWarning(null)
-    if (writeLogoutPending(false)) {
+    const logoutStateSaved = writeLogoutPending(false)
+    const sessionHintSaved = writeSessionHint(true)
+
+    if (logoutStateSaved) {
       allowSessionRefresh()
     } else {
       blockSessionRefresh()
@@ -53,6 +58,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         "Không thể lưu trạng thái đăng xuất trên thiết bị này. Phiên có thể không được khôi phục sau khi tải lại trang."
       )
     }
+
+    if (logoutStateSaved && !sessionHintSaved) {
+      setLogoutWarning(
+        "Đăng nhập thành công, nhưng không thể lưu trạng thái khôi phục phiên. Bạn có thể cần đăng nhập lại sau khi tải lại trang."
+      )
+    }
+
     tokenStorage.setAccessToken(accessToken)
     setUser(userData)
   }, [])
@@ -61,6 +73,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const logout = useCallback(async () => {
     blockSessionRefresh()
     const markerSaved = writeLogoutPending(true)
+    const sessionHintCleared = writeSessionHint(false)
 
     tokenStorage.clearAccessToken()
     setUser(null)
@@ -68,13 +81,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     try {
       await logoutApi()
-      if (writeLogoutPending(false)) {
+      const markerCleared = writeLogoutPending(false)
+      if (markerCleared && sessionHintCleared) {
         return { success: true }
       }
       return {
         success: true,
         warning:
-          "Máy chủ đã thu hồi phiên, nhưng không thể cập nhật trạng thái lưu trên thiết bị.",
+          "Máy chủ đã thu hồi phiên, nhưng không thể cập nhật đầy đủ trạng thái phiên đã lưu trên thiết bị.",
       }
     } catch (error) {
       let errorMessage = "Đã xảy ra lỗi khi đăng xuất."
@@ -85,6 +99,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (!markerSaved) {
         errorMessage +=
           " Không thể lưu trạng thái chờ thu hồi; nếu tải lại trang, phiên có thể được khôi phục."
+      }
+      if (!sessionHintCleared) {
+        errorMessage += " Không thể xóa dấu hiệu khôi phục phiên trên thiết bị."
       }
 
       return {
@@ -137,13 +154,32 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             return
           }
 
-          if (!writeLogoutPending(false)) {
+          const markerCleared = writeLogoutPending(false)
+          const sessionHintCleared = writeSessionHint(false)
+          if (!markerCleared || !sessionHintCleared) {
             if (isMounted) {
               setLogoutWarning(
-                "Máy chủ đã thu hồi phiên, nhưng không thể cập nhật trạng thái đã lưu trên thiết bị."
+                "Máy chủ đã thu hồi phiên, nhưng không thể cập nhật đầy đủ trạng thái phiên đã lưu trên thiết bị."
               )
             }
           }
+          return
+        }
+
+        const sessionHint = readSessionHint()
+        if (!sessionHint.available) {
+          blockSessionRefresh()
+          if (isMounted) {
+            setLogoutWarning(
+              "Không thể kiểm tra trạng thái phiên đã lưu. Phiên đăng nhập sẽ không được khôi phục trên lần tải này."
+            )
+          }
+          return
+        }
+
+        if (!sessionHint.hasSession) {
+          tokenStorage.clearAccessToken()
+          setUser(null)
           return
         }
 

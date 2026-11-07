@@ -4,6 +4,7 @@ import {
   blockSessionRefresh,
   canRefreshSession,
   getSessionRefreshGeneration,
+  writeSessionHint,
 } from "./logout-state"
 import type { AuthResponse } from "@/types/auth.type"
 import axios from "axios"
@@ -53,10 +54,7 @@ export const refreshAccessToken = async (): Promise<string | null> => {
   const refreshGeneration = getSessionRefreshGeneration()
 
   // Reuse only a refresh started in the same auth generation.
-  if (
-    ongoingRefreshPromise &&
-    ongoingRefreshGeneration === refreshGeneration
-  ) {
+  if (ongoingRefreshPromise && ongoingRefreshGeneration === refreshGeneration) {
     return ongoingRefreshPromise
   }
 
@@ -92,6 +90,7 @@ export const refreshAccessToken = async (): Promise<string | null> => {
         const status = error.response.status
         if (status === 401 || status === 403) {
           tokenStorage.clearAccessToken()
+          writeSessionHint(false)
           if (onSessionExpiredHandler) {
             onSessionExpiredHandler()
           }
