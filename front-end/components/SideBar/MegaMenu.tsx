@@ -6,7 +6,7 @@ import { ChevronRight, Play } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 
-export default function MegaMenu({ onClose }: { onClose: () => void }) {
+export default function MegaMenu({ onClose = () => {} }: { onClose?: () => void }) {
   const [activeCategory, setActiveCategory] = useState<MegaCategory | null>(
     null
   )
@@ -49,8 +49,8 @@ export default function MegaMenu({ onClose }: { onClose: () => void }) {
 
       {/* Mega Menu bên phải - dùng left-full để bám sát mép menu trái */}
       {activeCategory && (
-        <div className="absolute top-0 left-60 z-50 min-h-full w-[800px] bg-background p-6 shadow-xl">
-          <div className="grid grid-cols-4 gap-8">
+        <div className="absolute top-0 left-full z-50 min-h-full w-[min(800px,calc(100vw-100%-1rem))] max-w-[calc(100vw-100%-1rem)] overflow-auto bg-background p-6 shadow-xl">
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-4">
             {activeCategory.children.map((child, index) => (
               <div key={index}>
                 <div className="mb-3 flex items-center gap-2">
