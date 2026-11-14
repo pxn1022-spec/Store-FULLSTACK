@@ -29,11 +29,10 @@ export default function Header() {
     <>
       <BannerKM />
       <header
-        className={`sticky top-0 z-50 w-full shadow-lg transition-all duration-300 ${
-          isScroll ? "bg-background/80 backdrop-blur-md" : "bg-background"
-        }`}
+        className={`sticky top-0 z-50 w-full shadow-lg transition-all duration-300 ${isScroll ? "bg-background/80 backdrop-blur-md" : "bg-background"
+          }`}
       >
-        <div className="mx-auto flex max-w-360 items-center justify-between gap-2 px-4 py-2">
+        <div className="mx-auto flex max-w-360 items-center justify-between gap-2 px-4 ">
           <BaGachMoBile />
           <Logo />
           <SearchBar />
