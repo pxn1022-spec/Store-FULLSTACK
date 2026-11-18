@@ -13,7 +13,7 @@ import {
   PhoneCall,
   Play,
 } from "lucide-react"
-import Cart from "../Header/Cart"
+import Cart from "../header/Cart"
 import Image from "next/image"
 import Link from "next/link"
 

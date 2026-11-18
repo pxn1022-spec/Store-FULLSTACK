@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button"
 import { PlusIcon, MinusIcon } from "lucide-react"
 import { ButtonGroup } from "@/components/ui/button-group"
 import { useCart } from "@/context/cart-context"
+import { useAuth } from "@/context/auth-context"
 
 export default function ProductDetailClient({
   product,
@@ -17,7 +18,8 @@ export default function ProductDetailClient({
   product: ProductDetail
 }) {
   const router = useRouter()
-  const { addToCart, ensureSelected } = useCart()
+  const { addToCart } = useCart()
+  const { user } = useAuth()
   const productImage = product.product_images[0]?.image_url
   const [quantity, setQuantity] = useState(1)
   const [submittingAction, setSubmittingAction] = useState<
@@ -50,18 +52,8 @@ export default function ProductDetailClient({
 
   const handleBuyNow = async () => {
     if (isOutOfStock || submittingAction) return
-    setSubmittingAction("buy")
-    try {
-      const added = await addToCart(buildCartInput(), quantity, {
-        silent: true,
-      })
-      if (added) {
-        ensureSelected(product.id)
-        router.push("/cart")
-      }
-    } finally {
-      setSubmittingAction(null)
-    }
+    const target = `/checkout?mode=buy_now&productId=${product.id}&quantity=${quantity}`
+    router.push(user ? target : `/login?callbackUrl=${encodeURIComponent(target)}`)
   }
 
   return (
