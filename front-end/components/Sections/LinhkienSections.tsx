@@ -10,7 +10,8 @@ import { SkeletonCard } from "../Loading/SkeletonCard"
 import GpuSections from "./GpusSections"
 import { Mega } from "@/types/categories.type"
 import { SparklesText } from "../velora/sparkles-text"
-const API_URL = process.env.NEXT_PUBLIC_API_URL as string
+import { getApiUrl } from "@/lib/http/api-url"
+const API_URL = getApiUrl()
 const fetcher = (url: string) => axios.get(url).then((res) => res.data)
 export default function LinhkienSections() {
   const { data, error, isLoading } = useSWR<Mega>(

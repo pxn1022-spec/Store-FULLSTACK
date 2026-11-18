@@ -1,8 +1,7 @@
 import type { ProductDetail } from "@/types/product-detail.type"
+import { getApiUrl } from "@/lib/http/api-url"
 
-const API_URL = (
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001"
-).replace(/\/$/, "")
+const API_URL = getApiUrl()
 
 export async function getProductDetail(id: string): Promise<ProductDetail> {
   const response = await fetch(`${API_URL}/product-detail/${id}`, {

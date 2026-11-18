@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/select"
 import { SkeletonProductCard } from "@/components/Loading/SkeletonCard"
 import { SparklesText } from "@/components/velora/sparkles-text"
+import { getApiUrl } from "@/lib/http/api-url"
 
 const itemsSelect = [
   { label: "Mặc định", value: "default" },
@@ -27,7 +28,7 @@ const itemsSelect = [
   { label: "Theo giá: thấp nhất", value: "price_asc" },
   { label: "Theo giá: cao nhất", value: "price_desc" },
 ]
-const API_URL = process.env.NEXT_PUBLIC_API_URL as string
+const API_URL = getApiUrl()
 
 const fetcher = (url: string) => axios.get(url).then((res) => res.data)
 

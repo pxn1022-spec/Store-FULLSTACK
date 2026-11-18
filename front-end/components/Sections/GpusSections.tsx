@@ -7,7 +7,8 @@ import useSWR from "swr"
 import { Button } from "@/components/ui/button"
 import { SkeletonCard } from "../Loading/SkeletonCard"
 import { Mega } from "@/types/categories.type"
-const API_URL = process.env.NEXT_PUBLIC_API_URL as string
+import { getApiUrl } from "@/lib/http/api-url"
+const API_URL = getApiUrl()
 const fetcher = (url: string) => axios.get(url).then((res) => res.data)
 export default function GpuSections() {
   const { data, error, isLoading } = useSWR<Mega>(

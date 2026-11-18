@@ -5,6 +5,7 @@ import "./globals.css"
 import { ThemeProvider } from "@/components/providers/theme-provider"
 import { AuthProvider } from "@/context/auth-context"
 import { CartProvider } from "@/context/cart-context"
+import { CartDrawer } from "@/components/cart/CartDrawer"
 import { cn } from "@/lib/utils"
 import { Metadata } from "next"
 import Header from "@/components/header/Header"
@@ -63,6 +64,7 @@ export default function RootLayout({
                 </main>
               </TooltipProvider>
               <Footer />
+              <CartDrawer />
               <ToastProvider />
             </CartProvider>
           </AuthProvider>

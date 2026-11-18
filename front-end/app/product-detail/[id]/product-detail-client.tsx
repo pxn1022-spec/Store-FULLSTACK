@@ -4,15 +4,13 @@ import { useState } from "react"
 import type { ProductDetail } from "@/types/product-detail.type"
 import Image from "next/image"
 import Link from "next/link"
-import { usePathname, useRouter } from "next/navigation"
-import axios from "axios"
-import { toast } from "react-toastify"
+import { useRouter } from "next/navigation"
 import { TooltipBack } from "@/components/Loading/TooltipBack"
 import { Button } from "@/components/ui/button"
 import { PlusIcon, MinusIcon } from "lucide-react"
 import { ButtonGroup } from "@/components/ui/button-group"
-import { useAuth } from "@/context/auth-context"
 import { useCart } from "@/context/cart-context"
+import { useAuth } from "@/context/auth-context"
 
 export default function ProductDetailClient({
   product,
@@ -20,45 +18,42 @@ export default function ProductDetailClient({
   product: ProductDetail
 }) {
   const router = useRouter()
-  const pathname = usePathname()
-  const { user } = useAuth()
   const { addToCart } = useCart()
+  const { user } = useAuth()
   const productImage = product.product_images[0]?.image_url
   const [quantity, setQuantity] = useState(1)
-  const [addingToCart, setAddingToCart] = useState(false)
+  const [submittingAction, setSubmittingAction] = useState<
+    "add" | "buy" | null
+  >(null)
+
+  const isOutOfStock = (product.quantity ?? 0) <= 0
+  const maxQuantity = Math.max(1, product.quantity || 1)
+
+  const buildCartInput = () => ({
+    id: product.id,
+    product_name: product.product_name,
+    price: Number(product.price),
+    discount_percent: Number(product.discount_percent || 0),
+    sale_price:
+      product.sale_price != null ? Number(product.sale_price) : null,
+    image_url: productImage ?? null,
+    quantity: product.quantity,
+  })
 
   const handleAddToCart = async () => {
-    if (!user) {
-      toast.info("Vui lòng đăng nhập để thêm sản phẩm vào giỏ hàng.")
-      router.push(`/login?callbackUrl=${encodeURIComponent(pathname || "/")}`)
-      return
-    }
-    if (addingToCart) return
-    setAddingToCart(true)
+    if (isOutOfStock || submittingAction) return
+    setSubmittingAction("add")
     try {
-      await addToCart(product.id, quantity)
-      toast.success("Đã thêm sản phẩm vào giỏ hàng!")
-    } catch (error) {
-      let msg = "Không thể thêm vào giỏ hàng."
-      if (axios.isAxiosError(error) && error.response?.data?.message) {
-        msg = Array.isArray(error.response.data.message)
-          ? error.response.data.message.join(", ")
-          : error.response.data.message
-      }
-      toast.error(msg)
+      await addToCart(buildCartInput(), quantity, { openDrawer: true })
     } finally {
-      setAddingToCart(false)
+      setSubmittingAction(null)
     }
   }
 
-  const handleBuyNow = () => {
+  const handleBuyNow = async () => {
+    if (isOutOfStock || submittingAction) return
     const target = `/checkout?mode=buy_now&productId=${product.id}&quantity=${quantity}`
-    if (!user) {
-      toast.info("Vui lòng đăng nhập để tiếp tục đặt hàng.")
-      router.push(`/login?callbackUrl=${encodeURIComponent(target)}`)
-      return
-    }
-    router.push(target)
+    router.push(user ? target : `/login?callbackUrl=${encodeURIComponent(target)}`)
   }
 
   return (
@@ -148,20 +143,26 @@ export default function ProductDetailClient({
 
                 <ButtonGroup>
                   <Button
+                    type="button"
                     size="lg"
+                    disabled={isOutOfStock || quantity <= 1}
                     onClick={() => setQuantity((prev) => Math.max(1, prev - 1))}
+                    aria-label="Giảm số lượng"
                   >
                     <MinusIcon />
                   </Button>
-                  <Button size="lg">{quantity}</Button>
+                  <Button type="button" size="lg" className="tabular-nums">
+                    {isOutOfStock ? 0 : quantity}
+                  </Button>
 
                   <Button
+                    type="button"
                     size="lg"
+                    disabled={isOutOfStock || quantity >= maxQuantity}
                     onClick={() =>
-                      setQuantity((prev) =>
-                        Math.min(product.quantity || 99, prev + 1)
-                      )
+                      setQuantity((prev) => Math.min(maxQuantity, prev + 1))
                     }
+                    aria-label="Tăng số lượng"
                   >
                     <PlusIcon />
                   </Button>
@@ -169,24 +170,32 @@ export default function ProductDetailClient({
               </div>
             </div>
 
-            <div className="mt-8 flex gap-4">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
               <Button
                 type="button"
                 variant="destructive"
+                disabled={isOutOfStock || submittingAction !== null}
+                onClick={() => void handleAddToCart()}
                 className="h-15 flex-1 cursor-pointer"
-                disabled={product.quantity <= 0 || addingToCart}
-                onClick={handleAddToCart}
               >
-                {addingToCart ? "Đang thêm..." : "Thêm vào giỏ hàng"}
+                {isOutOfStock
+                  ? "Hết hàng"
+                  : submittingAction === "add"
+                    ? "Đang thêm..."
+                    : "Thêm vào giỏ hàng"}
               </Button>
               <Button
                 type="button"
                 variant="destructive"
+                disabled={isOutOfStock || submittingAction !== null}
+                onClick={() => void handleBuyNow()}
                 className="h-15 flex-1 cursor-pointer"
-                disabled={product.quantity <= 0}
-                onClick={handleBuyNow}
               >
-                Mua ngay
+                {isOutOfStock
+                  ? "Hết hàng"
+                  : submittingAction === "buy"
+                    ? "Đang xử lý..."
+                    : "Mua ngay"}
               </Button>
             </div>
           </div>
