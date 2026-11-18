@@ -54,6 +54,7 @@ export interface OrderSummary {
 
 export interface CreateOrderPayload {
   source: OrderSource
+  productIds?: number[]
   productId?: number
   quantity?: number
   paymentMethodId: number

@@ -1,6 +1,7 @@
 "use client"
 
 import { CheckCircle2, ShieldCheck } from "lucide-react"
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -94,8 +95,8 @@ export function CartCheckoutDialog({
           >
             Quay lại giỏ hàng
           </Button>
-          <Button type="button" onClick={() => onOpenChange(false)}>
-            Đã hiểu
+          <Button nativeButton={false} render={<Link href={`/checkout?productIds=${selectedItems.map((item) => item.productId).join(",")}`} />}>
+            Tiếp tục thanh toán
           </Button>
         </DialogFooter>
       </DialogContent>

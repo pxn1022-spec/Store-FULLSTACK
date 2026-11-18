@@ -60,6 +60,9 @@ export class OrdersService {
   private computeRequestHash(dto: CreateOrderDto): string {
     const canonical = {
       source: dto.source,
+      productIds: dto.source === OrderSource.CART && dto.productIds
+        ? [...dto.productIds].sort((a, b) => a - b)
+        : null,
       productId: dto.source === OrderSource.BUY_NOW ? dto.productId : null,
       quantity: dto.source === OrderSource.BUY_NOW ? dto.quantity : null,
       paymentMethodId: dto.paymentMethodId,
@@ -140,6 +143,7 @@ export class OrdersService {
     source: OrderSource,
     productId?: number,
     quantity?: number,
+    productIds?: number[],
   ): Promise<{ cartId: number | null; lines: ResolvedOrderLine[] }> {
     let requestedItems: Array<{ productId: number; quantity: number }> = [];
     let cartId: number | null = null;
@@ -149,6 +153,7 @@ export class OrdersService {
         where: { user_id: userId },
         include: {
           cart_items: {
+            ...(productIds ? { where: { product_id: { in: productIds } } } : {}),
             orderBy: { product_id: 'asc' },
           },
         },
@@ -156,6 +161,10 @@ export class OrdersService {
 
       if (!cart || cart.cart_items.length === 0) {
         throw new BadRequestException('Giỏ hàng đang trống.');
+      }
+
+      if (productIds && cart.cart_items.length !== productIds.length) {
+        throw new BadRequestException('Một số sản phẩm đã chọn không còn trong giỏ hàng.');
       }
 
       cartId = cart.id;
@@ -289,6 +298,7 @@ export class OrdersService {
         dto.source,
         dto.productId,
         dto.quantity,
+        dto.productIds,
       ),
     );
     return this.buildSummary(lines);
@@ -347,6 +357,7 @@ export class OrdersService {
           dto.source,
           dto.productId,
           dto.quantity,
+          dto.productIds,
         );
 
         // Kiểm tra giá thay đổi giữa preview và bước tạo đơn cuối

@@ -1,6 +1,8 @@
 import { Transform, Type } from 'class-transformer';
 import {
   IsArray,
+  ArrayNotEmpty,
+  ArrayUnique,
   IsEnum,
   IsInt,
   IsNotEmpty,
@@ -32,6 +34,14 @@ export class ExpectedOrderItemDto {
 export class CreateOrderDto {
   @IsEnum(OrderSource, { message: 'Nguồn đặt hàng phải là CART hoặc BUY_NOW.' })
   source!: OrderSource;
+
+  @IsOptional()
+  @IsArray()
+  @ArrayNotEmpty()
+  @ArrayUnique()
+  @IsInt({ each: true })
+  @Min(1, { each: true })
+  productIds?: number[];
 
   @ValidateIf((o: CreateOrderDto) => o.source === OrderSource.BUY_NOW)
   @Type(() => Number)

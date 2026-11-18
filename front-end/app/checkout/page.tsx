@@ -51,6 +51,11 @@ function CheckoutContent() {
   const mode = searchParams.get("mode")
   const buyNowProductId = Number(searchParams.get("productId"))
   const buyNowQuantity = Number(searchParams.get("quantity"))
+  const productIdsParam = searchParams.get("productIds")
+  const productIds = useMemo(
+    () => productIdsParam === null ? undefined : productIdsParam.split(",").map(Number),
+    [productIdsParam]
+  )
 
   const isBuyNow = mode === "buy_now"
   const buyNowInvalid =
@@ -59,6 +64,9 @@ function CheckoutContent() {
       buyNowProductId < 1 ||
       !Number.isInteger(buyNowQuantity) ||
       buyNowQuantity < 1)
+  const selectionInvalid = !isBuyNow && productIds !== undefined &&
+    (productIds.some((id) => !Number.isSafeInteger(id) || id < 1) ||
+      new Set(productIds).size !== productIds.length)
 
   const source: OrderSource = isBuyNow ? "BUY_NOW" : "CART"
 
@@ -103,7 +111,7 @@ function CheckoutContent() {
 
   useEffect(() => {
     if (authLoading || !user) return
-    if (buyNowInvalid) {
+    if (buyNowInvalid || selectionInvalid) {
       setPageError("Thông tin sản phẩm mua ngay không hợp lệ.")
       setLoadingPage(false)
       return
@@ -124,7 +132,7 @@ function CheckoutContent() {
                   productId: buyNowProductId,
                   quantity: buyNowQuantity,
                 }
-              : { source: "CART" }
+              : { source: "CART", productIds }
           ),
         ])
 
@@ -165,6 +173,8 @@ function CheckoutContent() {
     user,
     isBuyNow,
     buyNowInvalid,
+    selectionInvalid,
+    productIds,
     buyNowProductId,
     buyNowQuantity,
   ])
@@ -225,6 +235,7 @@ function CheckoutContent() {
       const order = await createOrderApi(
         {
           source,
+          ...(!isBuyNow ? { productIds } : {}),
           ...(isBuyNow
             ? { productId: buyNowProductId, quantity: buyNowQuantity }
             : {}),

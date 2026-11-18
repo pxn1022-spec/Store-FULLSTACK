@@ -1,4 +1,4 @@
-import { apiClient } from "./api-client"
+import { apiClient } from "@/lib/http/api-client"
 import type {
   CreateOrderPayload,
   OrderDetail,
@@ -20,6 +20,7 @@ export async function getPaymentMethodsApi(): Promise<PaymentMethod[]> {
 
 export async function previewOrderApi(payload: {
   source: OrderSource
+  productIds?: number[]
   productId?: number
   quantity?: number
 }): Promise<OrderSummary> {
