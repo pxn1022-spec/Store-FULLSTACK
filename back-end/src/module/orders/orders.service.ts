@@ -181,9 +181,9 @@ export class OrdersService {
       requestedItems = [{ productId, quantity }];
     }
 
-    const productIds = requestedItems.map((i) => i.productId);
+    const requestedProductIds = requestedItems.map((i) => i.productId);
     const products = await tx.products.findMany({
-      where: { id: { in: productIds } },
+      where: { id: { in: requestedProductIds } },
       select: {
         id: true,
         product_name: true,
