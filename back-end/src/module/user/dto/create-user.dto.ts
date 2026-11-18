@@ -22,8 +22,7 @@ export class CreateUserDto {
     message: 'Mật khẩu phải có ít nhất 8 ký tự.',
   })
   @Matches(/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s])/, {
-    message:
-      'Mật khẩu phải có chữ thường, chữ hoa, số và ký tự đặc biệt.',
+    message: 'Mật khẩu phải có chữ thường, chữ hoa, số và ký tự đặc biệt.',
   })
   password!: string;
 

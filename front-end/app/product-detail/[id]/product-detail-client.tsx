@@ -4,18 +4,65 @@ import { useState } from "react"
 import type { ProductDetail } from "@/types/product-detail.type"
 import Image from "next/image"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { TooltipBack } from "@/components/Loading/TooltipBack"
 import { Button } from "@/components/ui/button"
 import { PlusIcon, MinusIcon } from "lucide-react"
 import { ButtonGroup } from "@/components/ui/button-group"
+import { useCart } from "@/context/cart-context"
 
 export default function ProductDetailClient({
   product,
 }: {
   product: ProductDetail
 }) {
+  const router = useRouter()
+  const { addToCart, ensureSelected } = useCart()
   const productImage = product.product_images[0]?.image_url
   const [quantity, setQuantity] = useState(1)
+  const [submittingAction, setSubmittingAction] = useState<
+    "add" | "buy" | null
+  >(null)
+
+  const isOutOfStock = (product.quantity ?? 0) <= 0
+  const maxQuantity = Math.max(1, product.quantity || 1)
+
+  const buildCartInput = () => ({
+    id: product.id,
+    product_name: product.product_name,
+    price: Number(product.price),
+    discount_percent: Number(product.discount_percent || 0),
+    sale_price:
+      product.sale_price != null ? Number(product.sale_price) : null,
+    image_url: productImage ?? null,
+    quantity: product.quantity,
+  })
+
+  const handleAddToCart = async () => {
+    if (isOutOfStock || submittingAction) return
+    setSubmittingAction("add")
+    try {
+      await addToCart(buildCartInput(), quantity, { openDrawer: true })
+    } finally {
+      setSubmittingAction(null)
+    }
+  }
+
+  const handleBuyNow = async () => {
+    if (isOutOfStock || submittingAction) return
+    setSubmittingAction("buy")
+    try {
+      const added = await addToCart(buildCartInput(), quantity, {
+        silent: true,
+      })
+      if (added) {
+        ensureSelected(product.id)
+        router.push("/cart")
+      }
+    } finally {
+      setSubmittingAction(null)
+    }
+  }
 
   return (
     <div className="min-h-screen w-full bg-secondary px-5 py-5">
@@ -104,20 +151,26 @@ export default function ProductDetailClient({
 
                 <ButtonGroup>
                   <Button
+                    type="button"
                     size="lg"
+                    disabled={isOutOfStock || quantity <= 1}
                     onClick={() => setQuantity((prev) => Math.max(1, prev - 1))}
+                    aria-label="Giảm số lượng"
                   >
                     <MinusIcon />
                   </Button>
-                  <Button size="lg">{quantity}</Button>
+                  <Button type="button" size="lg" className="tabular-nums">
+                    {isOutOfStock ? 0 : quantity}
+                  </Button>
 
                   <Button
+                    type="button"
                     size="lg"
+                    disabled={isOutOfStock || quantity >= maxQuantity}
                     onClick={() =>
-                      setQuantity((prev) =>
-                        Math.min(product.quantity || 99, prev + 1)
-                      )
+                      setQuantity((prev) => Math.min(maxQuantity, prev + 1))
                     }
+                    aria-label="Tăng số lượng"
                   >
                     <PlusIcon />
                   </Button>
@@ -125,12 +178,32 @@ export default function ProductDetailClient({
               </div>
             </div>
 
-            <div className="mt-8 flex gap-4">
-              <Button variant="destructive" className="h-15 flex-1">
-                Thêm vào giỏ hàng
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
+              <Button
+                type="button"
+                variant="destructive"
+                disabled={isOutOfStock || submittingAction !== null}
+                onClick={() => void handleAddToCart()}
+                className="h-15 flex-1 cursor-pointer"
+              >
+                {isOutOfStock
+                  ? "Hết hàng"
+                  : submittingAction === "add"
+                    ? "Đang thêm..."
+                    : "Thêm vào giỏ hàng"}
               </Button>
-              <Button variant="destructive" className="h-15 flex-1">
-                Mua ngay
+              <Button
+                type="button"
+                variant="destructive"
+                disabled={isOutOfStock || submittingAction !== null}
+                onClick={() => void handleBuyNow()}
+                className="h-15 flex-1 cursor-pointer"
+              >
+                {isOutOfStock
+                  ? "Hết hàng"
+                  : submittingAction === "buy"
+                    ? "Đang xử lý..."
+                    : "Mua ngay"}
               </Button>
             </div>
           </div>

@@ -6,8 +6,9 @@ import type {
   RegisterCredentials,
   RegisterResponse,
 } from "@/types/auth.type"
+import { getApiUrl } from "@/lib/http/api-url"
 
-const baseURL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001"
+const baseURL = getApiUrl()
 
 /**
  * Axios instance chuyên biệt cho các thao tác Auth (login, refresh, logout).

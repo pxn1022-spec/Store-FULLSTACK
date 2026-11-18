@@ -3,6 +3,8 @@ import { Geist, Geist_Mono, Lora } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/providers/theme-provider"
 import { AuthProvider } from "@/context/auth-context"
+import { CartProvider } from "@/context/cart-context"
+import { CartDrawer } from "@/components/cart/CartDrawer"
 import { cn } from "@/lib/utils"
 import { Metadata } from "next"
 import Header from "@/components/Header/Header"
@@ -49,16 +51,19 @@ export default function RootLayout({
       <body>
         <ThemeProvider>
           <AuthProvider>
-            <Header />
+            <CartProvider>
+              <Header />
 
-            <TooltipProvider>
-              <main className="mx-auto max-w-full bg-secondary">
-                <ScrollToTop />
-                {children}
-              </main>
-            </TooltipProvider>
-            <Footer />
-            <ToastProvider />
+              <TooltipProvider>
+                <main className="mx-auto max-w-full bg-secondary">
+                  <ScrollToTop />
+                  {children}
+                </main>
+              </TooltipProvider>
+              <Footer />
+              <CartDrawer />
+              <ToastProvider />
+            </CartProvider>
           </AuthProvider>
         </ThemeProvider>
       </body>

@@ -28,8 +28,7 @@ describe('RefreshTokenService', () => {
   beforeEach(async () => {
     jest.clearAllMocks();
     prisma.$transaction.mockImplementation(
-      (callback: (transaction: typeof tx) => Promise<boolean>) =>
-        callback(tx),
+      (callback: (transaction: typeof tx) => Promise<boolean>) => callback(tx),
     );
 
     const module: TestingModule = await Test.createTestingModule({

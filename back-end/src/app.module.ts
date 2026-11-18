@@ -6,6 +6,7 @@ import { ProductsModule } from './module/products/products.module';
 import { AuthModule } from './module/auth/auth.module';
 import { APP_GUARD } from '@nestjs/core';
 import { JwtAuthGuard } from './guard/jwt-auth.guard';
+import { CartModule } from './module/cart/cart.module';
 
 @Module({
   imports: [
@@ -14,6 +15,7 @@ import { JwtAuthGuard } from './guard/jwt-auth.guard';
     }),
     ProductsModule,
     AuthModule,
+    CartModule,
   ],
   controllers: [AppController],
   providers: [
