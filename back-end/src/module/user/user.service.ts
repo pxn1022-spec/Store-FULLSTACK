@@ -72,4 +72,15 @@ export class UserService {
       },
     });
   }
+
+  async findProfileById(id: number) {
+    return this.userPrisma.users.findUnique({
+      where: { id },
+      select: {
+        id: true,
+        full_name: true,
+        phone: true,
+      },
+    });
+  }
 }

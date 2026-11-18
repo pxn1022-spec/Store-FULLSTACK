@@ -4,18 +4,62 @@ import { useState } from "react"
 import type { ProductDetail } from "@/types/product-detail.type"
 import Image from "next/image"
 import Link from "next/link"
+import { usePathname, useRouter } from "next/navigation"
+import axios from "axios"
+import { toast } from "react-toastify"
 import { TooltipBack } from "@/components/Loading/TooltipBack"
 import { Button } from "@/components/ui/button"
 import { PlusIcon, MinusIcon } from "lucide-react"
 import { ButtonGroup } from "@/components/ui/button-group"
+import { useAuth } from "@/context/auth-context"
+import { useCart } from "@/context/cart-context"
 
 export default function ProductDetailClient({
   product,
 }: {
   product: ProductDetail
 }) {
+  const router = useRouter()
+  const pathname = usePathname()
+  const { user } = useAuth()
+  const { addToCart } = useCart()
   const productImage = product.product_images[0]?.image_url
   const [quantity, setQuantity] = useState(1)
+  const [addingToCart, setAddingToCart] = useState(false)
+
+  const handleAddToCart = async () => {
+    if (!user) {
+      toast.info("Vui lòng đăng nhập để thêm sản phẩm vào giỏ hàng.")
+      router.push(`/login?callbackUrl=${encodeURIComponent(pathname || "/")}`)
+      return
+    }
+    if (addingToCart) return
+    setAddingToCart(true)
+    try {
+      await addToCart(product.id, quantity)
+      toast.success("Đã thêm sản phẩm vào giỏ hàng!")
+    } catch (error) {
+      let msg = "Không thể thêm vào giỏ hàng."
+      if (axios.isAxiosError(error) && error.response?.data?.message) {
+        msg = Array.isArray(error.response.data.message)
+          ? error.response.data.message.join(", ")
+          : error.response.data.message
+      }
+      toast.error(msg)
+    } finally {
+      setAddingToCart(false)
+    }
+  }
+
+  const handleBuyNow = () => {
+    const target = `/checkout?mode=buy_now&productId=${product.id}&quantity=${quantity}`
+    if (!user) {
+      toast.info("Vui lòng đăng nhập để tiếp tục đặt hàng.")
+      router.push(`/login?callbackUrl=${encodeURIComponent(target)}`)
+      return
+    }
+    router.push(target)
+  }
 
   return (
     <div className="min-h-screen w-full bg-secondary px-5 py-5">
@@ -126,10 +170,22 @@ export default function ProductDetailClient({
             </div>
 
             <div className="mt-8 flex gap-4">
-              <Button variant="destructive" className="h-15 flex-1">
-                Thêm vào giỏ hàng
+              <Button
+                type="button"
+                variant="destructive"
+                className="h-15 flex-1 cursor-pointer"
+                disabled={product.quantity <= 0 || addingToCart}
+                onClick={handleAddToCart}
+              >
+                {addingToCart ? "Đang thêm..." : "Thêm vào giỏ hàng"}
               </Button>
-              <Button variant="destructive" className="h-15 flex-1">
+              <Button
+                type="button"
+                variant="destructive"
+                className="h-15 flex-1 cursor-pointer"
+                disabled={product.quantity <= 0}
+                onClick={handleBuyNow}
+              >
                 Mua ngay
               </Button>
             </div>

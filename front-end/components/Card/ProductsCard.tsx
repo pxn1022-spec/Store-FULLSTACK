@@ -2,7 +2,7 @@
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
-import { ConfettiButton } from "../velora/confetti"
+import { AddToCartButton } from "./AddToCartButton"
 export interface ProductsDrop {
   id: number
   product_name: string
@@ -69,9 +69,7 @@ export default function ProductsCard({
             {Number(sale_price).toLocaleString("vi-VN")}đ
           </div>
         </div>
-        <ConfettiButton className="bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40">
-          Thêm vào giỏ hàng 🎉
-        </ConfettiButton>
+        <AddToCartButton productId={id} />
       </div>
     </div>
   )

@@ -1,11 +1,13 @@
+import { Suspense } from "react"
 import { Geist, Geist_Mono, Lora } from "next/font/google"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/providers/theme-provider"
 import { AuthProvider } from "@/context/auth-context"
+import { CartProvider } from "@/context/cart-context"
 import { cn } from "@/lib/utils"
 import { Metadata } from "next"
-import Header from "@/components/Header/Header"
+import Header from "@/components/header/Header"
 import Footer from "@/components/Footer/Footer"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import ScrollToTop from "@/components/utils/ScrollToTop"
@@ -49,16 +51,20 @@ export default function RootLayout({
       <body>
         <ThemeProvider>
           <AuthProvider>
-            <Header />
+            <CartProvider>
+              <Header />
 
-            <TooltipProvider>
-              <main className="mx-auto max-w-full bg-secondary">
-                <ScrollToTop />
-                {children}
-              </main>
-            </TooltipProvider>
-            <Footer />
-            <ToastProvider />
+              <TooltipProvider>
+                <main className="mx-auto max-w-full bg-secondary">
+                  <Suspense fallback={null}>
+                    <ScrollToTop />
+                  </Suspense>
+                  {children}
+                </main>
+              </TooltipProvider>
+              <Footer />
+              <ToastProvider />
+            </CartProvider>
           </AuthProvider>
         </ThemeProvider>
       </body>

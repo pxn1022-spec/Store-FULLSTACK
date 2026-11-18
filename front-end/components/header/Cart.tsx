@@ -1,11 +1,24 @@
+"use client"
+
+import Link from "next/link"
 import { ShoppingCart } from "lucide-react"
+import { useCart } from "@/context/cart-context"
 
 function Cart() {
+  const { cart } = useCart()
+
   return (
-    <button className="group relative flex cursor-pointer items-center gap-3 px-3 py-2">
+    <Link
+      href="/cart"
+      aria-label={`Giỏ hàng (${cart.totalItems} sản phẩm)`}
+      className="group relative flex cursor-pointer items-center gap-3 px-3 py-2"
+    >
       {/* Badge */}
-      <span className="absolute top-0 left-7 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs font-bold text-white">
-        0
+      <span
+        data-testid="header-cart-count"
+        className="absolute top-0 left-7 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-xs font-bold text-white"
+      >
+        {cart.totalItems}
       </span>
 
       {/* Icon */}
@@ -19,7 +32,7 @@ function Cart() {
       <span className="hidden text-sm font-medium text-muted-foreground transition-colors md:inline">
         Giỏ hàng
       </span>
-    </button>
+    </Link>
   )
 }
 

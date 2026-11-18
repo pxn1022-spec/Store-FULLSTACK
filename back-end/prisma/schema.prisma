@@ -79,12 +79,15 @@ model orders {
   shipping_address  String          @db.Text
   note              String?         @db.Text
   status            orders_status?  @default(PENDING)
+  idempotency_key   String?         @db.VarChar(100)
+  request_hash      String?         @db.VarChar(64)
   created_at        DateTime?       @default(now()) @db.Timestamp(0)
   updated_at        DateTime?       @default(now()) @db.Timestamp(0)
   order_items       order_items[]
   payment_methods   payment_methods @relation(fields: [payment_method_id], references: [id], map: "fk_order_payment")
   users             users           @relation(fields: [user_id], references: [id], map: "fk_order_user")
 
+  @@unique([user_id, idempotency_key], map: "uq_orders_user_idempotency")
   @@index([payment_method_id], map: "fk_order_payment")
   @@index([status], map: "idx_status")
   @@index([user_id], map: "idx_user")
