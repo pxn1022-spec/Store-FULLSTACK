@@ -1,10 +1,6 @@
 # AI agent local configuration
-.agents/
 agents/
 .playwright-mcp/
 
 # Skills CLI lock file
 /skills-lock.json
-
-/AGENTS.md
-/graphify-out
