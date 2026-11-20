@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react"
 import Link from "next/link"
-import { useRouter, useSearchParams } from "next/navigation"
+import { useRouter } from "next/navigation"
 import {
   AlertTriangle,
   ArrowLeft,
@@ -32,7 +32,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import { CartCheckoutDialog } from "@/components/cart/CartCheckoutDialog"
 import { CartConfirmDialog } from "@/components/cart/CartConfirmDialog"
 import { CartProductThumbnail } from "@/components/cart/CartProductThumbnail"
 import { CartQuantityStepper } from "@/components/cart/CartQuantityStepper"
@@ -45,7 +44,6 @@ import {
 
 export function CartPageClient() {
   const router = useRouter()
-  const searchParams = useSearchParams()
   const { user, isLoading: isAuthLoading } = useAuth()
   const {
     items,
@@ -65,43 +63,15 @@ export function CartPageClient() {
   } = useCart()
 
   const [confirmAction, setConfirmAction] = useState<ConfirmAction>(null)
-  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false)
-  const [isCheckoutDismissed, setIsCheckoutDismissed] = useState(false)
 
   const purchasableItems = useMemo(
     () => items.filter(isCartItemPurchasable),
     [items]
   )
 
-  const selectedItems = useMemo(() => {
-    const selectedSet = new Set(selectedIds)
-    return items.filter(
-      (item) => selectedSet.has(item.productId) && isCartItemPurchasable(item)
-    )
-  }, [items, selectedIds])
-
   const allSelected =
     purchasableItems.length > 0 &&
     selectedIds.length === purchasableItems.length
-
-  const checkoutDialogOpen =
-    isCheckoutOpen ||
-    (!isCheckoutDismissed &&
-      !isLoading &&
-      !isAuthLoading &&
-      Boolean(user) &&
-      searchParams.get("checkout") === "1" &&
-      selectedSummary.count > 0)
-
-  const handleCheckoutDialogChange = (open: boolean) => {
-    setIsCheckoutOpen(open)
-    if (!open) {
-      setIsCheckoutDismissed(true)
-      if (searchParams.get("checkout") === "1") {
-        router.replace("/cart")
-      }
-    }
-  }
 
   const handleCheckout = () => {
     if (selectedSummary.count === 0) {
@@ -113,7 +83,11 @@ export function CartPageClient() {
       router.push("/login?redirect=/cart")
       return
     }
-    setIsCheckoutOpen(true)
+    const selectedSet = new Set(selectedIds)
+    const productIds = purchasableItems
+      .filter((item) => selectedSet.has(item.productId))
+      .map((item) => item.productId)
+    router.push(`/checkout?productIds=${productIds.join(",")}`)
   }
 
   const handleConfirmAction = async () => {
@@ -690,15 +664,6 @@ export function CartPageClient() {
         confirmLabel="Xóa ngay"
         isLoading={isClearing}
         onConfirm={handleConfirmAction}
-      />
-
-      {/* Dialog chuẩn bị thanh toán */}
-      <CartCheckoutDialog
-        open={checkoutDialogOpen}
-        onOpenChange={handleCheckoutDialogChange}
-        selectedItems={selectedItems}
-        summary={selectedSummary}
-        customerName={user?.full_name}
       />
     </section>
   )

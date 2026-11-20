@@ -26,13 +26,15 @@ import {
 import { Skeleton } from "@/components/ui/skeleton"
 import { CartProductThumbnail } from "@/components/cart/CartProductThumbnail"
 import { CartQuantityStepper } from "@/components/cart/CartQuantityStepper"
-import { formatVnd } from "@/types/cart.type"
+import { formatVnd, isCartItemPurchasable } from "@/types/cart.type"
 
 export function CartDrawer() {
   const router = useRouter()
   const { user } = useAuth()
   const {
     items,
+    selectedIds,
+    selectedSummary,
     totalQuantity,
     discountAmount,
     subtotal,
@@ -52,7 +54,11 @@ export function CartDrawer() {
       router.push("/login?redirect=/cart")
       return
     }
-    router.push("/cart?checkout=1")
+    const selectedSet = new Set(selectedIds)
+    const productIds = items
+      .filter((item) => selectedSet.has(item.productId) && isCartItemPurchasable(item))
+      .map((item) => item.productId)
+    router.push(productIds.length ? `/checkout?productIds=${productIds.join(",")}` : "/cart")
   }
 
   return (
@@ -264,6 +270,7 @@ export function CartDrawer() {
               <Button
                 type="button"
                 className="h-10 w-full gap-1.5"
+                disabled={isLoading || selectedSummary.count === 0}
                 onClick={handleCheckout}
               >
                 <span>Thanh toán</span>

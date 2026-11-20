@@ -117,15 +117,6 @@ export interface CartContextType {
 // Trạng thái xác nhận xóa của CartPageClient: xóa mục đã chọn, xóa tất cả hoặc đóng hộp thoại.
 export type ConfirmAction = "selected" | "all" | null
 
-// Props của CartCheckoutDialog: hiển thị các món đã chọn và tóm tắt tiền, chưa tạo đơn hàng.
-export interface CartCheckoutDialogProps {
-  open: boolean
-  onOpenChange: (open: boolean) => void
-  selectedItems: CartItem[]
-  summary: CartSelectedSummary
-  customerName?: string
-}
-
 // Props của CartConfirmDialog: nội dung và hành động khi xác nhận xóa nhiều món hoặc cả giỏ.
 export interface CartConfirmDialogProps {
   open: boolean
